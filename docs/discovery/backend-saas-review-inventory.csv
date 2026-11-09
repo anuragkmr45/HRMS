@@ -1,6 +1,6 @@
 kind,key,source_path,line,status,evidence,review_note
 file,app.ts,hrms_backend/src/app.ts,,partially reviewed,docs/discovery/*journey.md or direct source review at 6a8d11f7,Selected source path traced; exhaustive edge cases and runtime behavior remain open.
-file,auth/index.ts,hrms_backend/src/auth/index.ts,,unreviewed,,Indexed only; individual source path has not been traced.
+file,auth/index.ts,hrms_backend/src/auth/index.ts,,partially reviewed,docs/discovery/session-media-failure-boundaries.md,Selected failure path read at 6a8d11f7; outage/provider execution and full API matrix remain open.
 file,config/runtime-defaults.ts,hrms_backend/src/config/runtime-defaults.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,config/seed-identities.ts,hrms_backend/src/config/seed-identities.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,db/index.ts,hrms_backend/src/db/index.ts,,unreviewed,,Indexed only; individual source path has not been traced.
@@ -202,7 +202,7 @@ file,modules/documents/events.ts,hrms_backend/src/modules/documents/events.ts,,u
 file,modules/documents/index.ts,hrms_backend/src/modules/documents/index.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,modules/documents/policy.ts,hrms_backend/src/modules/documents/policy.ts,,partially reviewed,docs/discovery/*journey.md or direct source review at 6a8d11f7,Selected source path traced; exhaustive edge cases and runtime behavior remain open.
 file,modules/documents/repository.ts,hrms_backend/src/modules/documents/repository.ts,,unreviewed,,Indexed only; individual source path has not been traced.
-file,modules/documents/routes.ts,hrms_backend/src/modules/documents/routes.ts,,partially reviewed,docs/discovery/*journey.md or direct source review at 6a8d11f7,Selected source path traced; exhaustive edge cases and runtime behavior remain open.
+file,modules/documents/routes.ts,hrms_backend/src/modules/documents/routes.ts,,partially reviewed,docs/discovery/session-media-failure-boundaries.md,Selected failure path read at 6a8d11f7; outage/provider execution and full API matrix remain open.
 route,POST /documents,hrms_backend/src/modules/documents/routes.ts,14,unreviewed,,"Registration indexed; auth, object ownership, side effects and contract need per-route review."
 route,POST /expenses/:id/documents,hrms_backend/src/modules/documents/routes.ts,26,unreviewed,,"Registration indexed; auth, object ownership, side effects and contract need per-route review."
 route,GET /documents,hrms_backend/src/modules/documents/routes.ts,43,unreviewed,,"Registration indexed; auth, object ownership, side effects and contract need per-route review."
@@ -214,7 +214,7 @@ route,DELETE /documents/:id,hrms_backend/src/modules/documents/routes.ts,87,unre
 route,POST /documents/:id/verify,hrms_backend/src/modules/documents/routes.ts,95,unreviewed,,"Registration indexed; auth, object ownership, side effects and contract need per-route review."
 route,GET /documents/:id/access-log,hrms_backend/src/modules/documents/routes.ts,103,unreviewed,,"Registration indexed; auth, object ownership, side effects and contract need per-route review."
 file,modules/documents/schemas.ts,hrms_backend/src/modules/documents/schemas.ts,,unreviewed,,Indexed only; individual source path has not been traced.
-file,modules/documents/service.ts,hrms_backend/src/modules/documents/service.ts,,partially reviewed,docs/discovery/*journey.md or direct source review at 6a8d11f7,Selected source path traced; exhaustive edge cases and runtime behavior remain open.
+file,modules/documents/service.ts,hrms_backend/src/modules/documents/service.ts,,partially reviewed,docs/discovery/session-media-failure-boundaries.md,Selected failure path read at 6a8d11f7; outage/provider execution and full API matrix remain open.
 file,modules/documents/state-machine.ts,hrms_backend/src/modules/documents/state-machine.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,modules/ems/events.ts,hrms_backend/src/modules/ems/events.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,modules/ems/index.ts,hrms_backend/src/modules/ems/index.ts,,unreviewed,,Indexed only; individual source path has not been traced.
@@ -449,21 +449,21 @@ file,platform/email/types.ts,hrms_backend/src/platform/email/types.ts,,unreviewe
 file,platform/errors.ts,hrms_backend/src/platform/errors.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,platform/generated-exports.ts,hrms_backend/src/platform/generated-exports.ts,,partially reviewed,docs/discovery/*journey.md or direct source review at 6a8d11f7,Selected source path traced; exhaustive edge cases and runtime behavior remain open.
 file,platform/logger-redaction.ts,hrms_backend/src/platform/logger-redaction.ts,,unreviewed,,Indexed only; individual source path has not been traced.
-file,platform/object-storage.ts,hrms_backend/src/platform/object-storage.ts,,unreviewed,,Indexed only; individual source path has not been traced.
+file,platform/object-storage.ts,hrms_backend/src/platform/object-storage.ts,,partially reviewed,docs/discovery/session-media-failure-boundaries.md,Selected failure path read at 6a8d11f7; outage/provider execution and full API matrix remain open.
 file,platform/openapi.ts,hrms_backend/src/platform/openapi.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,platform/pdf-compression.ts,hrms_backend/src/platform/pdf-compression.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,platform/postgres-data-store.ts,hrms_backend/src/platform/postgres-data-store.ts,,partially reviewed,docs/discovery/*journey.md or direct source review at 6a8d11f7,Selected source path traced; exhaustive edge cases and runtime behavior remain open.
 file,platform/seed-dev.ts,hrms_backend/src/platform/seed-dev.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,platform/seed-personas.ts,hrms_backend/src/platform/seed-personas.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,platform/tenant-db-context.ts,hrms_backend/src/platform/tenant-db-context.ts,,unreviewed,,Indexed only; individual source path has not been traced.
-file,platform/valkey-client.ts,hrms_backend/src/platform/valkey-client.ts,,unreviewed,,Indexed only; individual source path has not been traced.
+file,platform/valkey-client.ts,hrms_backend/src/platform/valkey-client.ts,,partially reviewed,docs/discovery/session-media-failure-boundaries.md,Selected failure path read at 6a8d11f7; outage/provider execution and full API matrix remain open.
 file,platform/work-schedule.ts,hrms_backend/src/platform/work-schedule.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,plugins/auth.ts,hrms_backend/src/plugins/auth.ts,,partially reviewed,docs/discovery/*journey.md or direct source review at 6a8d11f7,Selected source path traced; exhaustive edge cases and runtime behavior remain open.
 file,plugins/compress.ts,hrms_backend/src/plugins/compress.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,plugins/config.ts,hrms_backend/src/plugins/config.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,plugins/cookies.ts,hrms_backend/src/plugins/cookies.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,plugins/errors.ts,hrms_backend/src/plugins/errors.ts,,unreviewed,,Indexed only; individual source path has not been traced.
-file,plugins/rate-limit.ts,hrms_backend/src/plugins/rate-limit.ts,,partially reviewed,docs/discovery/*journey.md or direct source review at 6a8d11f7,Selected source path traced; exhaustive edge cases and runtime behavior remain open.
+file,plugins/rate-limit.ts,hrms_backend/src/plugins/rate-limit.ts,,partially reviewed,docs/discovery/session-media-failure-boundaries.md,Selected failure path read at 6a8d11f7; outage/provider execution and full API matrix remain open.
 file,plugins/request-context.ts,hrms_backend/src/plugins/request-context.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,plugins/security-headers.ts,hrms_backend/src/plugins/security-headers.ts,,unreviewed,,Indexed only; individual source path has not been traced.
 file,server.ts,hrms_backend/src/server.ts,,unreviewed,,Indexed only; individual source path has not been traced.

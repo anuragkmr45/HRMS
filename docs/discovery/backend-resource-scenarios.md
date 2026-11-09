@@ -26,6 +26,7 @@ The memory formula is intentionally a stress signal: actual hydrated size, reten
 2. Run `EXPLAIN (ANALYZE, BUFFERS)` on company-scoped lists, historical attendance/payroll, outbox lag and export reads after target indexes; capture plans without production data.
 3. Measure pool demand and limits with two API instances and configured Worker queue concurrency; include connection exhaustion and Valkey outage recovery.
 4. Test burst outbox, poison event, DLQ/replay, attendance sweep backlog and coordinate purge lag. Use `readOperationalLag` fields as a starting signal, then add latency/error/queue metrics.
-5. Define retention, archive and export bounds with the owner before choosing instance sizes or a pricing plan.
+5. Measure `ValkeySessionStore.revokeUser` at 100, 1,000 and 10,000 live sessions; current source uses global `KEYS` plus sequential reads/writes. Define a bounded revocation design before a multi-tenant session load.
+6. Define retention, archive and export bounds with the owner before choosing instance sizes or a pricing plan.
 
 No capacity SLO or hosted resource bill is asserted here. Docker Desktop was unavailable for a fresh PostgreSQL run in this review; see `qa-artifacts/hrms/discovery-2026-11-09/sprint-25-current-source-check.evidence.md`.
