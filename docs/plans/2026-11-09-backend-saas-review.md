@@ -28,7 +28,7 @@
 | Partial | 3. Review shared state, concurrency, transactional, Redis, worker, upload, export and recovery failures. | Current source plus prior/renewed probes; Redis outage, upload partial failure, DLQ and hosted recovery remain explicit gaps. |
 | Partial | 4. Inspect constraints, indexes, query limits, pools and growth drivers; estimate resource scenarios. | `backend-resource-scenarios.md`; table declarations and selected indexes inspected; no EXPLAIN or measured capacity because Docker unavailable. |
 | Complete as draft | 5. Propose modular-monolith ownership, interfaces, migration slices and rollback. | `modular-monolith-saas-proposal.md`; owner approval and policy details remain open. |
-| In progress | 6. Reconcile QA artifacts, backlog, owner questions and Sprint 25 sheet. | Repo artifacts and checks reconciled; Sprint 25 readback pending. |
+| Complete | 6. Reconcile QA artifacts, backlog, owner questions and Sprint 25 sheet. | Three Sprint 25 rows added and read back; `SP Calculation` row 19 now uses task-linked formulas. |
 
 ## Verification
 
@@ -37,7 +37,7 @@
 | Passed | Inventory paths and counts against source, migrations and contract. | 620 rows, zero missing source paths; 280 lexical routes vs 281 checked-in OpenAPI operations is explicitly qualified. |
 | Partial / blocked | Bounded local reproduction of critical risks when services are available. | Two in-memory A/B probes passed at `6a8d11f7`; Docker Desktop daemon unavailable, so PostgreSQL test not rerun. |
 | Passed | Documentation link and diff checks. | `verify-change.sh`, `git diff --check`, relative-link check, `pnpm api:docs:verify` passed. |
-| Pending | Tracker row readback. | Sprint 25 Google Sheet. |
+| Passed | Tracker row readback. | Sprint 25 task rows 5–7 and `SP Calculation` row 19 read back after Drive saved: 39 assigned/completed, 0 pending/blocked. |
 
 ## Risks, Compatibility And Recovery
 
@@ -51,5 +51,5 @@
 
 - Files/artifacts: inventory CSV/guide, rule traceability, resource scenarios, modular-monolith draft, backlog v0.3, acceptance checkpoint, QA evidence, docs index and this plan.
 - Commands and results: `./scripts/agent/verify-change.sh` passed; `pnpm api:docs:verify` passed; two existing synthetic in-memory probes exited 0; source inventory paths exist. Docker info could not connect to the local daemon.
-- Remaining blockers or human actions: owner decisions DEC-Q01/Q02/Q03/Q04/Q05/Q09/Q10/Q11/Q13; disposable PostgreSQL/Valkey, browser/human UAT and hosted verification are future implementation gates. Route-level inventory deliberately leaves unreviewed items. Sprint tracker readback pending.
-- Commit/PR/deployment references: current source base `6a8d11f7`; no new commit yet.
+- Remaining blockers or human actions: owner decisions DEC-Q01/Q02/Q03/Q04/Q05/Q09/Q10/Q11/Q13; disposable PostgreSQL/Valkey, browser/human UAT and hosted verification are future implementation gates. Route-level inventory deliberately leaves unreviewed items. Sprint tracker updated and read back; 39 assigned/completed story points for Sprint 25.
+- Commit/PR/deployment references: base `6a8d11f7`; documentation review commit `06326dd6` on `sprint-25/saas-s25-001`. No PR or deployment in this stage. Sprint sheet: `https://docs.google.com/spreadsheets/d/1dr5qLKxq5IGIZAyIAdMlcDYDfld-LYxfvSHkKw1jBnA/edit?gid=1812876151#gid=1812876151`.
