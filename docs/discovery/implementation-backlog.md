@@ -48,3 +48,13 @@ P0 blocks the planned multi-tenant SaaS launch; P1 is a required domain/operatio
 | P2 | LV-UX-010, AUTH-OBS-002 | Source/UI mismatch or candidate journey; no browser reproduction. |
 
 Dependencies, acceptance checks and specific evidence for each ID are in the ranked table above. `saas-rule-traceability.md` links approved rules to source and verification gaps.
+
+## Sprint 25 Allocation And Engineer-Ready Finding Cards — 2026-11-10
+
+The owner approved epic **SAAS-TEN-EPIC-001**, ten workstreams and **all 35 findings in Sprint 25**, with **Anurag Kumar** assigned throughout. [Sprint 25 delivery backlog](sprint-25-saas-remediation.md) is the detailed decomposition and maps Original 1–15 and Additional 1–20 exactly once to stable TEN-S25 finding IDs and the existing IDs above. Earlier dates, confidence labels and execution evidence remain historical. Parent epic/workstream rows are not counted again in story points. Provisional estimates are refinement inputs, not capacity promises.
+
+The decomposition explicitly includes middleware/resource authorization, broader RLS, failed-commit ghost state, session revocation, URL lifetime, upload/delete consistency, duplicate delivery, scoped business codes, office calendars, submission locks, payroll overlap review, abuse controls, resource isolation, async/cache audit, platform support, tenant lifecycle, controlled employment summaries, external-employer verification and unavailable-old-HR exceptions.
+
+New canonical discovery IDs: SAAS-AUTHZ-029 (middleware/resource policy), SAAS-RLS-030 (RLS), ARCH-ROLLBACK-031 (failed-commit state), SAAS-CODE-032 (nonemployee business codes), SAAS-ASYNC-033 (cache/job context), SAAS-SUPPORT-034 (support), SAAS-LIFECYCLE-035 (suspension/retention), SAAS-HISTORY-036 (authorized summary), SAAS-EXTERNAL-037 (noncustomer verification), SAAS-TRANSFER-038 (transfer exception). These are planning/design or review gaps at the stated confidence, not newly reproduced exploits. Existing MEDIA-CONS-026 has separate upload/delete acceptance cards without pretending they are independent complete implementations.
+
+QA-S25-003 owns missing frontend unit/component and changed-line coverage tooling. Every behavior ticket uses [test/QA completion](../agent/test-and-qa-completion.md); complete unit input/output contracts, changed executable line/branch evidence, actual boundary checks, independent reviewer and PR artifacts before Done. No submitted PR, implemented remediation or passing application test is claimed in this planning update. DEC-017/018 restrict employment disclosure to authorized summary fields and defer paid-tier behavior. Unresolved rules remain Needs decision under Anurag Kumar's ownership; do not encode an inferred policy merely to close the sprint.

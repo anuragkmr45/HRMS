@@ -12,3 +12,7 @@ description: Diagnose and fix a reproducible Hawkaii HRMS defect with regression
 5. Apply the narrowest correction that preserves public contracts, tenant boundaries, historical data and valid workflow states. Check adjacent callers and inverse/negative cases.
 6. Run the regression test, affected package checks and `scripts/agent/verify-change.sh`. Exercise the actual UI journey when the defect is user-facing.
 7. Report root cause, fix, regression coverage, commands/results, data-repair or rollback needs, and anything not reproduced or verified.
+
+## Completion gate
+
+Apply qa-completion-gate and docs/agent/test-and-qa-completion.md after the fix. Require meaningful regression assertions and failing-before/passing-after evidence where a seam exists, changed executable line and decision-branch coverage, real boundary tests and independent QA. A documented inability to reproduce or measure is a gap, not an automatic exemption from Done requirements.

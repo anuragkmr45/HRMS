@@ -8,3 +8,7 @@
 - `specialists/*.md`: portable role definitions for review or delegated work; invocation syntax is tool-specific.
 
 Skills guide decisions and evidence. Required controls are enforced by repository scripts, CI, protected environments, and human approvals rather than agent compliance alone.
+
+## Feature Completion
+
+Use [qa-completion-gate](skills/qa-completion-gate/SKILL.md) and [QA reviewer](specialists/qa-reviewer.md) with the canonical [test/QA policy](../docs/agent/test-and-qa-completion.md) for executable behavior changes. Independent review is separate from the implementation author; honor tool/conversation delegation restrictions and leave a human review pending when no separate reviewer is available.

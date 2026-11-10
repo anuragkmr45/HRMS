@@ -50,4 +50,8 @@ pnpm verify:cloudflare-queue-dlq
 pnpm build
 ```
 
-Add `verify:business`, `verify:quality`, `verify:implementation`, `verify:scalability`, and `verify:regression` when the affected area requires those repository gates. Store new backend execution evidence under `docs/qa/runs/` without overwriting accepted historical evidence.
+Add `verify:business`, `verify:quality`, `verify:implementation`, `verify:scalability`, and `verify:regression` when the affected area requires those repository gates. Store new backend execution evidence under `hrms_backend/docs/qa/runs/` (repository-relative) without overwriting accepted historical evidence.
+
+## Unit Contracts And Independent QA Gate
+
+Follow docs/agent/test-and-qa-completion.md and .agents/skills/qa-completion-gate/SKILL.md. Every added/changed executable line needs meaningful behavioral coverage, with unit inputs/preconditions and expected outputs/errors/state/forbidden side effects. Use existing domain-local .unit.test.ts, .integration.test.ts, .contract.test.ts and .e2e.test.ts conventions; test negative authorization, related IDs, branch boundaries, stale versions, concurrency, rollback, audit/outbox and dependency failures. PostgreSQL locks/constraints/RLS and Valkey/queue recovery need real isolated integration tests, not mocked SQL assertions. Measure changed-line coverage against the submitted base/head and report unit versus integration coverage honestly. Run independent QA before Done and attach reproducible PR evidence; missing runner/coverage/reviewer keeps completion pending. Do not claim that the new policy configures CI coverage. See QA-S25-003 in docs/discovery/sprint-25-saas-remediation.md.

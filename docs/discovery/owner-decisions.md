@@ -36,3 +36,14 @@ The earlier direction said a person could belong to multiple companies through s
 | DEC-Q13 | Under DEC-016, should the scan response echo the supplied QR hash, and how should a lost, photographed or replaced QR be revoked/rotated? The approved full-detail visibility increases the importance of capability security and abuse controls. | Product/security owner; follow-up pending. |
 
 DEC-Q12 was resolved by DEC-015. Decision provenance: user replies to the 2026-11-09 identity and Admin/QR checkpoints. Update this log with answer, rationale, owner, date, superseded ID and affected acceptance tests when new answers arrive. Do not silently rewrite the previous answer.
+
+## Sprint 25 Follow-up Decisions — 2026-11-10
+
+| ID | Owner-approved direction | Remaining decisions |
+| --- | --- | --- |
+| DEC-017 | Company C may receive only an authorized employment summary from A: employer, designation, employment dates, source, verification date and dispute status. Unrestricted cross-employer browsing is excluded. | Identity assurance, purpose/disclosure authority, expiry/revocation and dispute procedure remain open; this is direction, not implemented behavior. |
+| DEC-018 | Do not define this summary workflow as paid functionality now. Monetization/entitlements will be decided separately. | No paid-plan implementation belongs in current scope. |
+| DEC-019 | Allocate all original 15 and additional 20 findings to Sprint 25 using one epic, ten workstreams and stable finding references. Every task assignee is Anurag Kumar. | Allocation is not evidence of implemented fixes or sufficient capacity; keep dependencies and actual dates truthful. |
+| DEC-020 | After every executable behavior task, require meaningful unit input/output tests, changed executable line coverage, changed branch cases, independent QA and proof with the PR. | All-input exhaustive testing cannot be guaranteed. Current tooling prerequisites are tracked in QA-S25-003; no fabricated coverage or independent review. |
+
+The employee-code company-prefix/alphanumeric format is a requested design direction, not an approved exact format. DEC-Q02 remains unresolved; the new summary direction does not authorize an automatic transfer override.

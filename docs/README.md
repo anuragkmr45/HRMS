@@ -47,3 +47,8 @@ New developers should start with the KT pack:
 - Database schema and migration order are sourced from `hrms_backend/src/db/schema.ts` and `hrms_backend/src/db/migrations/`.
 - Hosted environment values must come from the tracked example files and secret stores, not from `.env.local`.
 - Stale or older handoff notes should not override the KT pack when they conflict with current code.
+
+## Sprint 25 Remediation And QA Completion
+
+- [Sprint 25 SaaS delivery backlog](discovery/sprint-25-saas-remediation.md): all 35 findings, ten workstreams, sole owner Anurag Kumar and modular test contracts.
+- [Test and QA completion](agent/test-and-qa-completion.md): meaningful unit inputs/outputs, changed executable line and branch coverage, independent review and PR evidence.

@@ -11,3 +11,7 @@ description: Select and execute risk-based verification for current Hawkaii HRMS
 4. For user-facing changes, run the real application and verify relevant roles, negative actions, stale/double actions, refresh/back navigation, mobile/keyboard behavior and network failures based on risk.
 5. For tenant/security changes, include mismatched company/resource IDs, role removal, deactivation, stale sessions, mass assignment, enumeration and audit/log redaction cases.
 6. Record each command and outcome as Passed, Failed, Blocked or Not run. Do not collapse partial execution into a passing gate and do not claim production readiness from local checks.
+
+## Completion contract
+
+Use qa-completion-gate with docs/agent/test-and-qa-completion.md before a behavior change is marked Done. The path-based script does not measure changed-line coverage or perform independent QA by itself. Inspect actual runner/provider availability, base/head including new files, meaningful input/output assertions, changed branches and real integration/browser outcomes. Record separate reviewer identity/SHA and PR evidence; missing required tooling/review remains pending. For documentation-only changes use reference/workflow checks and N/A executable coverage with rationale.

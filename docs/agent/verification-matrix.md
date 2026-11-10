@@ -22,3 +22,7 @@ For affected user-facing workflows, validate through the running application usi
 ## Release Gate
 
 Before release, run the full automated gate, targeted browser journeys, environment smoke tests, migration/rollback review, tenant and privilege regression, worker recovery checks where relevant, and human UAT. Record anything not executed as `Not run` or `Blocked`; do not imply release readiness from static inspection alone.
+
+## Mandatory Completion Evidence
+
+The matrix selects execution layers; [test and QA completion](test-and-qa-completion.md) defines the Done gate. Every executable change requires meaningful unit input/output contracts, full changed executable line coverage, all changed business/security decision branches and separate independent QA evidence. Report unit and actual integration/component/browser coverage separately. The verification scripts do not currently implement that coverage/diff gate; QA-S25-003 in [Sprint 25](../discovery/sprint-25-saas-remediation.md) owns the tooling prerequisite. Required missing tooling or independent review blocks a Done claim, while documentation-only changes use N/A executable coverage with reference/workflow verification.

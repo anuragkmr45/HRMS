@@ -133,3 +133,9 @@ For backend changes, the test projects are unit, contract, integration and E2E i
 - Keep one logical change per commit and use a message that states the affected area and outcome.
 - Handoffs must list scope, roles/tenants affected, migrations/config changes, exact commands run, results, remaining risks, rollback considerations, and artifact paths.
 - At handoff, report the sheet tab and row updated, or the precise pending update if access was unavailable. Never hardcode a developer-specific filesystem path as the shared tracker.
+
+## Test And Independent QA Completion Contract
+
+Every feature/bug/behavior task follows [test and QA completion](docs/agent/test-and-qa-completion.md) and .agents/skills/qa-completion-gate/SKILL.md before Done. Require meaningful input/output assertions for every added/changed executable behavior, full changed executable line coverage, all changed decision-branch cases, actual boundary tests and independent QA review with PR evidence. Request a separate QA specialist when delegation is authorized; otherwise leave independent review pending for a human. Do not invent all-input coverage, exclude reachable code, or label self-review independent. Unit coverage does not replace PostgreSQL/RLS/concurrency or real browser verification. Missing test tooling is a prerequisite blocker. Docs/types/generated non-executable changes use documented N/A coverage plus appropriate validation. Preparing evidence does not authorize push/PR submission.
+
+Sprint 25's SaaS scope and all 35 finding assignments to Anurag Kumar are recorded in docs/discovery/sprint-25-saas-remediation.md. Apply tenant isolation through middleware, service/policy, scoped repository, transaction, constraints/RLS, storage, cache and worker context; a company column alone is insufficient.

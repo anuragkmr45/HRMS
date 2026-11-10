@@ -26,3 +26,7 @@ On 2026-11-09, read-only inspection confirmed the current tab `Sprint 25 Nov07-N
 - Put a corresponding task in the sprint sheet with a concise topic and links or paths to those records and dated QA evidence. The sheet records delivery status, not the full rule, technical analysis, or proof of verification.
 
 If the sheet is readable but not writable, keep the repository change complete and report the tab, existing row or proposed task, and fields still needing an authorized editor. Never substitute a private copy for the shared tracker without saying so.
+
+## Approved Sprint 25 Scope
+
+On 2026-11-10 the owner explicitly assigned all 35 findings in [Sprint 25 delivery backlog](../discovery/sprint-25-saas-remediation.md), the epic/workstreams and QA/tooling tasks to Sprint 25 and Anurag Kumar. Preserve the existing completed discovery rows. New remediations remain Planned or Needs decision with no invented actual start/end date or implementation commit. Parent rows carry no additive estimate; flag provisional/overlapping estimates and capacity uncertainty without moving scope to a different sprint. Require [test/QA completion evidence](../agent/test-and-qa-completion.md) before changing a behavior ticket to Done.

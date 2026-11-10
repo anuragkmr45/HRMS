@@ -19,3 +19,7 @@ Agent memory, old chat context, stale handoff notes, and inferred behavior are n
 - `verification-matrix.md`: minimum checks by change type and release-level verification.
 
 Vendor adapters such as `CLAUDE.md`, `GEMINI.md`, and `.github/copilot-instructions.md` are deliberately short. They point to this shared system rather than maintaining competing copies.
+
+## Completion Routing
+
+[test-and-qa-completion.md](test-and-qa-completion.md) is the canonical input/output test, changed-line coverage, independent-review and PR-evidence policy. Use [qa-completion-gate](../../.agents/skills/qa-completion-gate/SKILL.md) and the [QA reviewer](../../.agents/specialists/qa-reviewer.md) after behavior implementation. Backend/frontend entrypoints link the same policy; vendor adapters inherit it through root AGENTS.md.

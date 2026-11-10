@@ -138,3 +138,7 @@ Read: `references/assurance-and-release-gates.md`. The optional `scripts/validat
 
 ## Final answer format
 Report scope and revision/commit, discovery completeness, number of traced critical journeys and untraced paths, confirmed/implemented/inferred/unknown rules, top architecture-specific risks and conflicting rules, questions ranked by materiality and owner, test/coverage counts **only if generated**, evidence gaps, and artifact locations. Include a concise engineering-decision summary. Cite repository paths without leaking secrets. Never imply access to a codebase that was not supplied.
+
+## Implementation handoff boundary
+
+For a completed feature or fix, route execution and independent acceptance review to qa-completion-gate and docs/agent/test-and-qa-completion.md. Include planned unit input/output contracts, changed executable lines/decision branches and applicable negative/concurrency/recovery cases in incremental planning. This skill remains planning-only: defining a case, checklist or expected result does not execute it or satisfy the completion gate. Preserve owner questions and do not promise every possible test case is covered.

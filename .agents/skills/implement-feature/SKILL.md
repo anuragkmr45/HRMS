@@ -12,3 +12,7 @@ description: Plan and implement a Hawkaii HRMS product change across backend, fr
 5. Add targeted positive, negative, tenant, role, state-transition and regression tests appropriate to the risk. Update documentation, environment examples, QA scope and rollback notes when affected.
 6. Run `scripts/agent/verify-change.sh`, plus browser/human verification from `docs/agent/verification-matrix.md` for changed user journeys.
 7. Inspect the final diff for unrelated changes, generated drift, secrets and missing evidence. Report exact checks, outcomes, unverified areas and follow-up decisions. Do not commit, push, deploy or update external systems unless explicitly requested.
+
+## Completion gate
+
+Before completion use qa-completion-gate and docs/agent/test-and-qa-completion.md: meaningful unit input/output contracts for every changed executable behavior, full changed-line and changed decision-branch coverage, actual DB/worker/browser boundary tests, independent QA and reproducible PR evidence. Missing tools/decisions/review keep the task incomplete. Preserve the user's authorization scope for submission.

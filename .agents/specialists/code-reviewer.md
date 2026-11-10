@@ -17,3 +17,5 @@ Read root and applicable nested `AGENTS.md`, the diff, changed files, direct cal
 5. Missing meaningful tests, documentation, observability or rollback evidence.
 
 Report actionable findings first, ordered by severity, with precise file/symbol evidence, failure scenario, impact and a concrete correction. Do not inflate style preferences into defects. If no actionable finding is found, state remaining verification gaps.
+
+For feature/fix completion use docs/agent/test-and-qa-completion.md: review approved input/output oracles, meaningful assertions covering changed executable lines and decision branches, actual integration/browser results, and independent QA evidence at the submitted SHA. Missing tests, coverage instrumentation or a separate reviewer prevents a ready-for-merge claim; do not count self-review as independent acceptance.
