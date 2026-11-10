@@ -47,3 +47,22 @@ DEC-Q12 was resolved by DEC-015. Decision provenance: user replies to the 2026-1
 | DEC-020 | After every executable behavior task, require meaningful unit input/output tests, changed executable line coverage, changed branch cases, independent QA and proof with the PR. | All-input exhaustive testing cannot be guaranteed. Current tooling prerequisites are tracked in QA-S25-003; no fabricated coverage or independent review. |
 
 The employee-code company-prefix/alphanumeric format is a requested design direction, not an approved exact format. DEC-Q02 remains unresolved; the new summary direction does not authorize an automatic transfer override.
+
+
+## Business-Rule Checkpoint — 2026-11-10
+
+These answers were explicitly approved in three grouped clarification replies during BR-S25-001. They define target requirements only; no runtime fix or test execution is implied. Existing decisions remain unless the refinement/supersession is stated.
+
+| ID | Owner-approved requirement | Provenance and unresolved details |
+| --- | --- | --- |
+| DEC-021 | Submitted/approved timesheet corrections require the original approver, plus Finance when payroll/billing is locked; preserve the old version. | Approved 2026-11-10 via explicit recommendation reply. Refines DEC-009 and partly resolves DEC-Q10; delegate/posting detail remains DEC-BQ04. |
+| DEC-022 | Ordinary approved WFH with valid work punches is normal remote work. Assigned HR resolves genuine conflicting evidence with a reason before the affected payroll day can finalize. | Approved 2026-11-10. Refines the broad leave/WFH overlap wording of DEC-010, partly resolves DEC-Q09. Do not flag all WFH work as a conflict; outcome definitions remain DEC-BQ01. |
+| DEC-023 | Use an effective-dated company leave policy defining leave year, accrual, carry-forward and half-day rules; keep numerical amounts and dates pending HR confirmation. | Approved 2026-11-10. Does not select calendar year/April–March, annual credit amounts, carry caps, or automatic payroll meaning. |
+| DEC-024 | Expense settlement compares verified actual expense against money actually paid. Record extra payment/refund separately; close only when remaining balance is zero. | Approved 2026-11-10. BIZ-S25-016; payment caps/currency/proof authority remain DEC-BQ09. |
+| DEC-025 | Asset fulfillment requires real assignment to the requester. Maintenance preserves custody, and financial recovery/waiver does not mean physical return. | Approved 2026-11-10. BIZ-S25-017/018; physical receipt and maintenance details remain DEC-BQ10. No automatic payroll deduction approved. |
+| DEC-026 | After ticket creation, only an authorized helpdesk agent/manager may change priority; escalation to Urgent requires a reason through every API path. | Approved 2026-11-10. BIZ-S25-019; creation priority, downgrade and SLA clock semantics remain DEC-BQ11. |
+| DEC-027 | Returned leave/timesheets are corrected and resubmitted as the same request with version history. Approved leave cancellation needs approval and reverses its balances/attendance effects without deleting history. | Approved 2026-11-10. BIZ-S25-011/014; preserve real punch evidence and other requests. Cancellation authority/deadlines and locked-period posting remain DEC-BQ03/04. |
+| DEC-028 | Honor configured Manager/Project Manager/HR timesheet routing, require separate billable review when enabled, and block submission without an eligible independent approver. | Approved 2026-11-10. BIZ-S25-009; multi-project routing and reviewer/delegate identity remain DEC-BQ04. |
+| DEC-029 | EMS checklist completion requires complete required evidence. Each materially changed published employee-policy version needs its own acknowledgement. | Approved 2026-11-10. BIZ-S25-021/022; evidence exemptions, materiality, publication deadlines and founding-Admin verification remain DEC-Q05/DEC-BQ12/13. |
+
+The 13 follow-up questions DEC-BQ01–13 are maintained with recommendations and affected cards in [business-rule review](business-rule-gaps-2026-11-10.md#decisions-still-required). They supplement DEC-Q01/02/03/04/05/09/10/11/13 rather than replace identity/privacy/retention decisions. Unknown numerical leave entitlements, SLA hours, overtime/payroll deductions and approver exceptions must not be guessed from current code.

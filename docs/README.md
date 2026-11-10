@@ -52,3 +52,10 @@ New developers should start with the KT pack:
 
 - [Sprint 25 SaaS delivery backlog](discovery/sprint-25-saas-remediation.md): all 35 findings, ten workstreams, sole owner Anurag Kumar and modular test contracts.
 - [Test and QA completion](agent/test-and-qa-completion.md): meaningful unit inputs/outputs, changed executable line and branch coverage, independent review and PR evidence.
+
+
+## Current Business-Rule Review
+
+- [Sprint 25 business rules](discovery/business-rule-gaps-2026-11-10.md): seven existing gaps, 17 additional gaps/policy questions, approved decisions and proposed test oracles.
+- [Owner decisions](discovery/owner-decisions.md): DEC-021–029, including the normal-WFH refinement, with unresolved policy retained.
+- [Business-rule QA evidence](../qa-artifacts/hrms/business-rules-2026-11-10/verification.md): actual documentation checks and unexecuted application verification.

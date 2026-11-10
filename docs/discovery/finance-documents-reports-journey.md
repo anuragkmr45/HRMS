@@ -33,3 +33,6 @@ Snapshot: 2026-11-09, `af89c6a` plus preserved uncommitted work. Classification:
 - Owner already chose active-company visibility for the central Admin/Auditor audit report; broader tenant-owned data follows the repository invariant in `AGENTS.md`. DEC-011/012 clarify raw onboarding-proof viewers and the expense no-approver block; exact HR assignment and evidence retention remain open.
 - Candidate isolated scenarios: company B Admin/Auditor requests company A expense ID, report or document ID; company B employee attaches a document to company A ticket; finance settlement retry and simultaneous payment actions; filename/content mismatch; formula-leading team-utilization name/department and every other reachable CSV/XLSX cell; report export with many rows.
 - Existing expense/document/report integration tests are prior implementation evidence only until mapped to these scenarios and executed. The browser origin approval gate is still blocked; no hosted probing is authorized.
+
+
+2026-11-10 supplement: [business-rule register](business-rule-gaps-2026-11-10.md), BIZ-S25-016, traces payment recording and settlement basis. DEC-024 requires verified actual expense versus net actually paid, separate adjustments and zero remaining balance before closure. Numerical proof/cap/currency details remain open. No money transfer or new finance execution was performed.

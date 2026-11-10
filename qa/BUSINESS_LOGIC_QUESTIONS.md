@@ -1,5 +1,9 @@
 # Business Logic Questions
 
+
+Current checkpoint (2026-11-10): use [owner decision log](../docs/discovery/owner-decisions.md) and [Sprint 25 business-rule register](../docs/discovery/business-rule-gaps-2026-11-10.md) for approved refinements DEC-021–029 and open DEC-BQ01–13. The entries below preserve historical BLQ evidence; their heading does not prove current implementation or acceptance. DEC-008 establishes office calendars; DEC-022 permits normal WFH work; DEC-023 leaves leave math/dates pending HR. Do not mark new recommendations confirmed without an owner answer.
+
+
 QID: BLQ-001
 Area: Roles and personas
 Priority: P0
@@ -201,4 +205,4 @@ ans : prioprtise desktop app but mean will mobile screen also both the type of s
 
 therare some all the questin accoring to the action ther are some flage "need action" and "ans" for all need action you need to make a plan with can be multipe stages and need to fix or impltioment that as it is also ans have the business logic simily create a file for prompt 2 to give in the codex after all the resposenes
 also enahnce all the other proemts for more related and to the points in testing sheet also for lawst proemn for genteing doc also generte xlxx document refer big tech prodiuct base compaones what they prefer the formte of testing sheet and trate this as the big product so make to perform as the senioer and experinced one 
-also all the furure things shoude be done just after  the test sheet genretedtion done 
+also all the furure things shoude be done just after  the test sheet genretedtion done

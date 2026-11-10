@@ -28,3 +28,8 @@ Checkpoint 2026-11-09 at `6a8d11f7`. This matrix records the highest-impact **ap
 Every item still needs route-specific role/tenant denial and UI failure-path verification before implementation acceptance. The inventory's `unreviewed` rows must not be treated as cleared by this matrix.
 
 Additional source failure review: `session-media-failure-boundaries.md` traces Valkey session revocation, distributed throttling and object-store/DB ordering. Its open tests map to AUTH-REV-025, RATE-ABUSE-028, MEDIA-CONS-026 and DOC-URL-027 in the backlog.
+
+
+## Business-Rule Traceability Supplement — 2026-11-10
+
+[BR-S25-001](business-rule-gaps-2026-11-10.md) adds 24 named rule cards with exact source files/functions, observed behavior, normative authority, proposed unit inputs/outputs and real boundary/browser cases. Cards 001–007 refine existing findings; 008–024 add 17 source-backed gaps/policy questions. DEC-021–029 record owner replies; DEC-022 refines DEC-010 so normal WFH plus valid work is allowed, while genuine conflicts require review before payroll finalization. Remaining DEC-BQ01–13 keep partial decisions explicit. This supplement is static evidence at `324eefdc`, not a new execution result or completed remediation.

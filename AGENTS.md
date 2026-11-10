@@ -12,6 +12,8 @@ Hawkaii HRMS is a multi-role workforce application being prepared as a SaaS prod
 
 ## Read Before Acting
 
+- For business-rule changes, read `docs/discovery/business-rule-gaps-2026-11-10.md` and the current `owner-decisions.md` checkpoint. Use approved decisions as test oracles; keep unresolved details explicit. DEC-022 allows normal WFH with valid work and requires HR review only for genuine conflicts. Documentation/refinement does not close runtime remediation.
+
 - Read the root `README.md` and the nearest nested `AGENTS.md` for files in scope.
 - Use `docs/README.md` as the documentation index.
 - For cross-module discovery or architecture work, read `docs/discovery/implementation-map.md`, current owner decisions, and `docs/architecture/current-runtime-source-2026-11-09.md` as source-indexed snapshots. Reverify their cited paths against the current revision.

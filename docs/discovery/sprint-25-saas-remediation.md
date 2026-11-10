@@ -442,3 +442,10 @@ Use the same IDs in the sheet, source tests, evidence and PR. A finding is Done 
 The shared tracker is [Hawkaii HRMS](https://docs.google.com/spreadsheets/d/1dr5qLKxq5IGIZAyIAdMlcDYDfld-LYxfvSHkKw1jBnA/edit). Preserve existing completed discovery rows; add the epic/workstreams/finding rows and tooling as planned scope. Parent rows carry no story points. No false actual finish date or implementation commit is entered.
 
 Saved 2026-11-10: Sprint 25 rows 9–57 (epic 9, workstreams 10–19, findings 20–54, planning/QA/tooling 55–57), all owned by Anurag Kumar. SP Calculation R19:T19 reconciles 343 assigned / 57 completed discovery+planning / 286 pending; the 270 SP of finding estimates remains provisional and may share effort. Existing completed discovery rows 2–8 and unrelated tabs were preserved. See [verification evidence](../../qa-artifacts/hrms/sprint-25-planning-2026-11-10/verification.md). No remediation is marked complete.
+
+
+## Business-Rule Refinement Extension — BR-S25-001
+
+On 2026-11-10 the owner requested additional business/product-rule review. [Business-rule register](business-rule-gaps-2026-11-10.md) refines the seven selected findings and adds 17 cards BIZ-S25-008–024, all retained in Sprint 25 under Anurag Kumar. These supplement the original 35 TEN findings; they do not replace or renumber them. New implementation estimates remain pending refinement, actual implementation dates are empty and all runtime fixes remain open. BR-S25-001 is the source review/documentation task, not an implemented feature.
+
+DEC-021–029 are current approved targets; remaining questions DEC-BQ01–13 are explicit. In particular DEC-022 refines DEC-010: valid WFH punches are normal work, while genuine conflicting evidence requires assigned-HR resolution before the payroll day finalizes. Corrections/cancellations preserve old evidence and do not authorize silent unlocking of payroll periods. Implement after foundations and unresolved policy, using the modular input/output, SQL transaction and browser cases in each card. Pending tracker refinement must not inflate completed feature points.

@@ -35,3 +35,6 @@ Snapshot: 2026-11-09 at `af89c6a` plus dirty worktree. The route/auth/service so
 - A separate synthetic A/B in-memory Fastify API probe reproduced the asset-list, helpdesk-detail and project-detail gaps above; [evidence and exact limits](../../qa-artifacts/hrms/discovery-2026-11-09/tenant-boundary-probe.evidence.md). This is partial category-1 API coverage, not full BOLA certification.
 - The local browser origin is approval-blocked, so no user UI journey is claimed. Source inspection and disposable-stack API tests remain separate evidence types.
 - Add synthetic two-company role matrix cases for project, asset and helpdesk reads/writes; transfer a manager/member/employee; inspect persisted row ownership, response contents, audit/outbox, and restart behavior.
+
+
+2026-11-10 supplement: [business-rule register](business-rule-gaps-2026-11-10.md), BIZ-S25-017/018/019/020/023, traces fulfillment versus real assignment, maintenance/recovery custody, priority endpoint parity, SLA clocks and date-weighted capacity. DEC-025/026 are approved targets; SLA/capacity details remain open. This is source review, not a new runtime reproduction.

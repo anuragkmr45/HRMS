@@ -58,3 +58,30 @@ The decomposition explicitly includes middleware/resource authorization, broader
 New canonical discovery IDs: SAAS-AUTHZ-029 (middleware/resource policy), SAAS-RLS-030 (RLS), ARCH-ROLLBACK-031 (failed-commit state), SAAS-CODE-032 (nonemployee business codes), SAAS-ASYNC-033 (cache/job context), SAAS-SUPPORT-034 (support), SAAS-LIFECYCLE-035 (suspension/retention), SAAS-HISTORY-036 (authorized summary), SAAS-EXTERNAL-037 (noncustomer verification), SAAS-TRANSFER-038 (transfer exception). These are planning/design or review gaps at the stated confidence, not newly reproduced exploits. Existing MEDIA-CONS-026 has separate upload/delete acceptance cards without pretending they are independent complete implementations.
 
 QA-S25-003 owns missing frontend unit/component and changed-line coverage tooling. Every behavior ticket uses [test/QA completion](../agent/test-and-qa-completion.md); complete unit input/output contracts, changed executable line/branch evidence, actual boundary checks, independent reviewer and PR artifacts before Done. No submitted PR, implemented remediation or passing application test is claimed in this planning update. DEC-017/018 restrict employment disclosure to authorized summary fields and defer paid-tier behavior. Unresolved rules remain Needs decision under Anurag Kumar's ownership; do not encode an inferred policy merely to close the sprint.
+
+
+## Business-Rule Review Extension — 2026-11-10
+
+[BR-S25-001 rule register](business-rule-gaps-2026-11-10.md) covers seven previously reported gaps and 17 additional source-backed gaps/policy questions at `324eefdc`. All records are Sprint 25 / Anurag Kumar. This is documentation/refinement, not implementation. Original 35 TEN mappings remain unchanged; the 17 new BIZ references are additional backlog candidates with estimates pending refinement. Do not count the first seven twice.
+
+| Business-rule card | Topic | Priority | Related work | Policy status |
+| --- | --- | --- | --- | --- |
+| BIZ-S25-008 | Validate total daily timesheet hours, not only each segment | P1 | related TS-INT-008 | NEEDS_BUSINESS_CONFIRMATION: DEC-BQ02 |
+| BIZ-S25-009 | Make configured timesheet routing and billable review effective | P1 | related SAAS-CTRL-019 | DEC-028 |
+| BIZ-S25-010 | Validate project eligibility before accepting timesheet work | P1 | related SAAS-PROJ-016 | NEEDS_BUSINESS_CONFIRMATION: DEC-BQ02/08 |
+| BIZ-S25-011 | Prevent overlapping submission cycles and repair resubmission | P1 | related TS-INT-008 | DEC-009, DEC-027; cycle boundaries pending DEC-BQ02 |
+| BIZ-S25-012 | Split leave debits across leave years and version the ledger | P1 | related SAAS-CAL-009 | DEC-023 |
+| BIZ-S25-013 | Represent half-day leave and WFH in attendance correctly | P1 | related LV-INT-015 | DEC-008/022; half-day definitions pending DEC-BQ03 |
+| BIZ-S25-014 | Support leave returns, approved cancellation and reversals | P1 | related LV-INT-015 | DEC-027 |
+| BIZ-S25-015 | Keep every approval request routable after staffing changes | P1 | related SAAS-CTRL-019 | DEC-012/028 for their domains; leave fallback pending DEC-BQ04 |
+| BIZ-S25-016 | Reconcile expenses with actual disbursement and adjustments | P0 | related SAAS-FIN-012 | DEC-024 |
+| BIZ-S25-017 | Make asset fulfillment create the real assignment | P1 | related SAAS-ASSET-017 | DEC-025 |
+| BIZ-S25-018 | Separate asset custody, maintenance and financial recovery | P1 | related SAAS-ASSET-017 | DEC-025 |
+| BIZ-S25-019 | Apply the same helpdesk priority rules through every endpoint | P1 | related SAAS-HD-018 | DEC-026 |
+| BIZ-S25-020 | Define helpdesk SLA clocks, holds and reopen behavior | P1 | related SAAS-HD-018 | NEEDS_BUSINESS_CONFIRMATION: DEC-BQ11 |
+| BIZ-S25-021 | Require evidence before completing EMS checklists | P1 | related SAAS-EMP-004 | DEC-007, DEC-029 |
+| BIZ-S25-022 | Bind employee policy acknowledgement to a published version | P1 | New domain rule | DEC-029 |
+| BIZ-S25-023 | Calculate project capacity from dates and scheduled hours | P1 | related SAAS-CAL-009 | DEC-008; over-allocation authority pending DEC-BQ08 |
+| BIZ-S25-024 | Validate real business dates and probation extension chronology | P1 | New domain rule | Recommended boundary invariant; probation chronology pending DEC-BQ12 |
+
+Existing gaps refined: BIZ-S25-001 -> TS-INT-008; 002 -> SAAS-CAL-009; 003 -> LV-INT-015; 004 -> NOTIF-COV-021; 005 -> AUTH-OBS-003/AUTH-REV-025; 006 -> LV-UX-010; 007 -> AUTH-OBS-002/MEDIA-CONS-026. DEC-021–029 answer correction authority, normal WFH, effective leave policy, net-paid expense settlement, asset custody, helpdesk priority, returned requests and EMS evidence/version acknowledgement. Cards still name unresolved details and deterministic unit plus real boundary/browser cases. [QA review](../../qa-artifacts/hrms/business-rules-2026-11-10/verification.md) records the limited evidence and Not-run application cases.
