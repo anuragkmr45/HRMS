@@ -98,9 +98,12 @@ describe("QA Compose effective runtime configuration", () => {
     expect(services["hawkaii-hrms-migrate"]?.environment).toMatchObject({
       HRMS_QA_SEED_ALLOW: "true",
       HRMS_QA_SEED_CONFIRM_DATABASE: "hrms_platform_qa",
+      HRMS_QA_SEED_DATABASE_FINGERPRINT: "",
     });
     expect(services["hawkaii-hrms-api"]?.environment?.HRMS_QA_SEED_ALLOW).toBeUndefined();
     expect(services["hawkaii-hrms-outbox-worker"]?.environment?.HRMS_QA_SEED_ALLOW).toBeUndefined();
+    expect(services["hawkaii-hrms-api"]?.environment?.HRMS_QA_SEED_DATABASE_FINGERPRINT).toBeUndefined();
+    expect(services["hawkaii-hrms-outbox-worker"]?.environment?.HRMS_QA_SEED_DATABASE_FINGERPRINT).toBeUndefined();
   });
 
   it("resolves the hosted QA template to production Node mode with real uploads required", () => {
@@ -112,6 +115,11 @@ describe("QA Compose effective runtime configuration", () => {
         CLOUDINARY_MOCK_UPLOADS: "false",
       });
     }
+    expect(services["hawkaii-hrms-migrate"]?.environment).toMatchObject({
+      HRMS_QA_SEED_DATABASE_FINGERPRINT: "replace-with-qa-database-fingerprint",
+    });
+    expect(services["hawkaii-hrms-api"]?.environment?.HRMS_QA_SEED_DATABASE_FINGERPRINT).toBeUndefined();
+    expect(services["hawkaii-hrms-outbox-worker"]?.environment?.HRMS_QA_SEED_DATABASE_FINGERPRINT).toBeUndefined();
   });
 });
 

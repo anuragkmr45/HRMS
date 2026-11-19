@@ -285,15 +285,13 @@ try {
          status = EXCLUDED.status, updated_at = now()`,
     [uuidFromName("qa-role-QBADM"), ids.tenantBAdmin, Roles.Admin],
   );
-  await client.query(
-    `INSERT INTO platform.user_session_preferences
-       (id, user_id, active_role, company_id, landing_page, locale, timezone)
-     VALUES ($1, $2, $3, $4, '/dashboard', 'en-IN', 'Asia/Kolkata')
-     ON CONFLICT (user_id) DO UPDATE
-     SET active_role = EXCLUDED.active_role, company_id = EXCLUDED.company_id,
-         updated_at = now(), version = platform.user_session_preferences.version + 1`,
-    [uuidFromName("qa-session-preference-QBADM"), ids.tenantBAdmin, Roles.Admin, ids.companyTenantB],
-  );
+  await ensureQaPersonaCompanyContexts(client, ids.companyTenantB, [{
+    userId: ids.tenantBAdmin,
+    preferenceId: uuidFromName("qa-session-preference-QBADM"),
+    activeRole: Roles.Admin,
+    employeeCode: "QBADM",
+    email: qaSeedEmails.tenantBAdmin,
+  }]);
   await client.query(
     `INSERT INTO platform.user_credentials (id, user_id, password_hash, status)
      VALUES ($1, $2, $3, 'active')
@@ -306,19 +304,6 @@ try {
       hashPasswordSync(localDemoPassword, "hrms-local-qbadm"),
     ],
   );
-  const tenantBContext = await client.query<{ company_id: string; active_role: string }>(
-    `SELECT company_id, active_role
-       FROM platform.user_session_preferences
-      WHERE user_id = $1`,
-    [ids.tenantBAdmin],
-  );
-  if (
-    tenantBContext.rows[0]?.company_id !== ids.companyTenantB ||
-    tenantBContext.rows[0]?.active_role !== Roles.Admin
-  ) {
-    throw new Error("QA seed could not establish the deterministic Tenant B Admin context.");
-  }
-
   await client.query(
     `INSERT INTO expenses.employee_reviewer_mappings
      (id, employee_user_id, reviewer_user_id, assigned_by_user_id, effective_from, status)

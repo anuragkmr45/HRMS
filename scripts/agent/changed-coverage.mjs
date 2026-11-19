@@ -1710,13 +1710,22 @@ function requireSemanticText(path, content, pattern, message) {
   if (!pattern.test(content)) semanticFailure(path, message);
 }
 
-function validateQaCompose(path, content) {
-  requireSemanticText(path, content, /postgres:/, "QA Compose must define PostgreSQL");
-  requireSemanticText(path, content, /valkey:/, "QA Compose must define Valkey");
-  requireSemanticText(path, content, /pnpm db:migrate && pnpm qa:seed/, "QA migration service must run migrations before the guarded seed");
-  requireSemanticText(path, content, /HRMS_QA_SEED_ALLOW:/, "QA seed opt-in must be scoped to the migration service");
-  requireSemanticText(path, content, /HRMS_QA_SEED_CONFIRM_DATABASE:/, "QA seed database confirmation is required");
-  if (/APP_ENV:\s*prod(?:uction)?/i.test(content)) semanticFailure(path, "QA Compose must not use a production APP_ENV");
+function validateGuardedSeedCompose(path, content, seedCommand) {
+  requireSemanticText(path, content, /postgres:/, "Seed Compose must define PostgreSQL");
+  requireSemanticText(path, content, /valkey:/, "Seed Compose must define Valkey");
+  const migrationService = content.match(
+    /(?:^|\n)  (?:hawkaii-hrms-migrate|migrate):[\s\S]*?(?=\n  [a-zA-Z0-9_-]+:|\nvolumes:|$)/,
+  )?.[0] ?? "";
+  requireSemanticText(path, migrationService, seedCommand, "Compose migration service must run migrations before the guarded seed");
+  requireSemanticText(path, migrationService, /HRMS_QA_SEED_ALLOW:/, "Seed opt-in must be scoped to the migration service");
+  requireSemanticText(path, migrationService, /HRMS_QA_SEED_CONFIRM_DATABASE:/, "Seed database confirmation is required");
+  if (path.endsWith("docker-compose.qa.yml")) {
+    requireSemanticText(path, content, /APP_ENV:\s*\$\{APP_ENV:-local\}/, "QA Compose must default locally while preserving hosted QA mode");
+    requireSemanticText(path, content, /HRMS_QA_SEED_DATABASE_FINGERPRINT\s*:/, "Hosted QA seed must receive its database fingerprint");
+  } else {
+    requireSemanticText(path, migrationService, /APP_ENV:\s*local/, "Compose seed must explicitly target its container-local database");
+  }
+  if (/APP_ENV:\s*prod(?:uction)?/i.test(migrationService)) semanticFailure(path, "Seed Compose must not use a production APP_ENV");
 }
 
 function validateHolidayMigration(path, content) {
@@ -1781,7 +1790,11 @@ export function validateSemanticPath(root, path, content, base) {
     case "hrms-client/vitest.config.ts": validateVitestConfig(path, content, true); break;
     case "hrms_backend/vitest.config.ts": validateVitestConfig(path, content, false); break;
     case "scripts/agent/verify-change.sh": validateShellVerifier(root, path, content, base); break;
-    case "hrms_backend/infra/docker/docker-compose.qa.yml": validateQaCompose(path, content); break;
+    case "hrms_backend/infra/docker/docker-compose.dev.yml":
+    case "hrms_backend/infra/docker/docker-compose.cloudflare-e2e.yml":
+      validateGuardedSeedCompose(path, content, /pnpm db:migrate && pnpm release:seed/); break;
+    case "hrms_backend/infra/docker/docker-compose.qa.yml":
+      validateGuardedSeedCompose(path, content, /pnpm db:migrate && pnpm qa:seed/); break;
     case "hrms_backend/src/db/migrations/0066_attendance_policy_version_replay_guard.sql": validateAttendancePolicyVersionMigration(path, content); break;
     case "hrms_backend/src/db/migrations/0067_signup_employee_code_sequence.sql": validateSignupEmployeeCodeSequenceMigration(path, content); break;
     case "hrms_backend/src/db/migrations/0065_holiday_company_unique_constraint.sql": validateHolidayMigration(path, content); break;
@@ -1805,6 +1818,8 @@ export const semanticCoveragePaths = new Set([
   "hrms_backend/pnpm-lock.yaml",
   "hrms_backend/vitest.config.ts",
   "scripts/agent/verify-change.sh",
+  "hrms_backend/infra/docker/docker-compose.dev.yml",
+  "hrms_backend/infra/docker/docker-compose.cloudflare-e2e.yml",
   "hrms_backend/infra/docker/docker-compose.qa.yml",
   "hrms_backend/src/db/migrations/0066_attendance_policy_version_replay_guard.sql",
   "hrms_backend/src/db/migrations/0067_signup_employee_code_sequence.sql",

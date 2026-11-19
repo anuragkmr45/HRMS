@@ -524,6 +524,116 @@ describe.skipIf(!databaseUrl)("QA seed deterministic company boundary", () => {
   });
 
   it.each([
+    [
+      "user deactivation",
+      (assignmentId: string) => ({
+        sql: "UPDATE core.users SET employment_status = 'inactive' WHERE id = $1",
+        values: [adminUserId],
+        verifySql: "SELECT employment_status AS state FROM core.users WHERE id = $1",
+        verifyValues: [adminUserId],
+        expectedState: "active",
+      }),
+    ],
+    [
+      "role revocation",
+      (assignmentId: string) => ({
+        sql: "UPDATE core.user_roles SET status = 'inactive' WHERE id = $1",
+        values: [assignmentId],
+        verifySql: "SELECT status AS state FROM core.user_roles WHERE id = $1",
+        verifyValues: [assignmentId],
+        expectedState: "active",
+      }),
+    ],
+  ])("holds persona authorization locks against concurrent %s", async (_label, mutationFor) => {
+    await ensureReleaseBuiltinRoles(client);
+    const assignmentId = randomUUID();
+    await client.query(
+      `INSERT INTO core.user_roles (id, user_id, role_key, status, effective_from)
+       VALUES ($1, $2, $3, 'active', CURRENT_DATE)`,
+      [assignmentId, adminUserId, Roles.Admin],
+    );
+    await client.query(
+      `INSERT INTO platform.company_profiles (id, company_name, company_slug, status)
+       VALUES ($1, 'Authorization Lock Company', 'authorization-lock-company', 'active')`,
+      [expectedCompanyId],
+    );
+    await client.query("BEGIN");
+    await ensureQaPersonaCompanyContexts(client, expectedCompanyId, [{
+      userId: adminUserId,
+      preferenceId,
+      activeRole: Roles.Admin,
+      employeeCode: "ADM",
+      email: "qa-admin@example.test",
+    }]);
+
+    const mutation = mutationFor(assignmentId);
+    const concurrent = new Client({ connectionString: databaseUrl });
+    await concurrent.connect();
+    try {
+      await concurrent.query("SET lock_timeout = '250ms'");
+      await expect(concurrent.query(mutation.sql, mutation.values)).rejects.toMatchObject({
+        code: "55P03",
+      });
+    } finally {
+      await concurrent.end();
+      await client.query("ROLLBACK");
+    }
+    const state = await client.query<{ state: string }>(
+      mutation.verifySql,
+      mutation.verifyValues,
+    );
+    expect(state.rows).toEqual([{ state: mutation.expectedState }]);
+  });
+
+  it("holds an exact persona preference against concurrent company transfer", async () => {
+    await ensureReleaseBuiltinRoles(client);
+    await client.query(
+      `INSERT INTO core.user_roles (id, user_id, role_key, status, effective_from)
+       VALUES ($1, $2, $3, 'active', CURRENT_DATE)`,
+      [randomUUID(), adminUserId, Roles.Admin],
+    );
+    const foreignCompanyId = randomUUID();
+    await client.query(
+      `INSERT INTO platform.company_profiles (id, company_name, company_slug, status)
+       VALUES ($1, 'Preference Lock Company', 'preference-lock-company', 'active'),
+              ($2, 'Concurrent Foreign Company', 'concurrent-foreign-company', 'active')`,
+      [expectedCompanyId, foreignCompanyId],
+    );
+    const context = {
+      userId: adminUserId,
+      preferenceId,
+      activeRole: Roles.Admin,
+      employeeCode: "ADM",
+      email: "qa-admin@example.test",
+    };
+    await client.query("BEGIN");
+    await ensureQaPersonaCompanyContexts(client, expectedCompanyId, [context]);
+    await client.query("COMMIT");
+
+    await client.query("BEGIN");
+    await ensureQaPersonaCompanyContexts(client, expectedCompanyId, [context]);
+    const concurrent = new Client({ connectionString: databaseUrl });
+    await concurrent.connect();
+    try {
+      await concurrent.query("SET lock_timeout = '250ms'");
+      await expect(
+        concurrent.query(
+          "UPDATE platform.user_session_preferences SET company_id = $1 WHERE user_id = $2",
+          [foreignCompanyId, adminUserId],
+        ),
+      ).rejects.toMatchObject({ code: "55P03" });
+    } finally {
+      await concurrent.end();
+      await client.query("ROLLBACK");
+    }
+    const preference = await client.query<{ company_id: string }>(
+      "SELECT company_id FROM platform.user_session_preferences WHERE user_id = $1",
+      [adminUserId],
+    );
+    expect(preference.rows).toEqual([{ company_id: expectedCompanyId }]);
+  });
+
+  it.each([
     ["inactive", false, "inactive", null],
     ["soft-deleted", true, "active", null],
     ["non-admin role", false, "active", "employee"],

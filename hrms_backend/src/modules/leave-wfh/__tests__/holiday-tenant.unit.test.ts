@@ -110,6 +110,9 @@ describe("holiday ID tenant ownership", () => {
 
     const service = new LeaveWfhService(store);
     await expect(service.createWfhRequest(employee, {
+      date_from: "2026-12-26", date_to: "2026-12-26", half_day: true, reason: "Company A Saturday",
+    })).rejects.toThrow("company non-working day");
+    await expect(service.createWfhRequest(employee, {
       date_from: "2026-12-28", date_to: "2026-12-28", half_day: true, reason: "Company A workday",
     })).resolves.toMatchObject({ request: { duration: 0.5 } });
   });
@@ -123,6 +126,12 @@ describe("holiday ID tenant ownership", () => {
     store.companyProfiles = store.companyProfiles.filter((company) => company.id !== companyId);
     const service = new LeaveWfhService(store);
 
+    await expect(service.createWfhRequest(employee, {
+      date_from: "2026-12-26",
+      date_to: "2026-12-26",
+      half_day: true,
+      reason: "Default calendar Saturday",
+    })).rejects.toThrow("company non-working day");
     await expect(service.createWfhRequest(employee, {
       date_from: "2026-12-29",
       date_to: "2026-12-29",

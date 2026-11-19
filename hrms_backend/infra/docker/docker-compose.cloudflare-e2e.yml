@@ -54,7 +54,11 @@ services:
 
   migrate:
     build: *backend-build
-    environment: *backend-environment
+    environment:
+      <<: *backend-environment
+      APP_ENV: local
+      HRMS_QA_SEED_ALLOW: "true"
+      HRMS_QA_SEED_CONFIRM_DATABASE: hrms_platform
     depends_on:
       postgres:
         condition: service_healthy

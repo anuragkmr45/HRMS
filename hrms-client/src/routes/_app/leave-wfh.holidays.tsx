@@ -84,6 +84,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
   const [region, setRegion] = useState("");
   const [optional, setOptional] = useState(false);
   const draftId = useRef<string | null>(null);
+  const draftYear = useRef<number | null>(null);
   const submissionInFlight = useRef(false);
 
   const [localMonth, setLocalMonth] = useState(() => month ?? holidayMonthFromDate(new Date()));
@@ -108,7 +109,12 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
     moveCursor(cursor.m === 11 ? { y: cursor.y + 1, m: 0 } : { y: cursor.y, m: cursor.m + 1 });
   const holidaysQuery = useHolidays({ year: cursor.y, page: 1, page_size: 100 });
   const mutation = useHolidayMutation();
-  const list = holidaysFromResponse(holidaysQuery.data);
+  const isYearTransition = holidaysQuery.isPlaceholderData;
+  const hasStaleYearDraft = open && draftYear.current !== null && draftYear.current !== cursor.y;
+  const list = useMemo(
+    () => (isYearTransition ? [] : holidaysFromResponse(holidaysQuery.data)),
+    [holidaysQuery.data, isYearTransition],
+  );
 
   const monthHolidays = useMemo(
     () => list.filter((h) => isHolidayInMonth(h.date, cursor.y, cursor.m)),
@@ -119,11 +125,13 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
     setEditing(null);
     setLatestConflict(null);
     draftId.current = createId();
+    draftYear.current = cursor.y;
     setOpen(true);
   };
 
   const openEditForm = (holiday: HolidayView) => {
     draftId.current = holiday.id;
+    draftYear.current = cursor.y;
     setEditing(holiday);
     setLatestConflict(null);
     setName(holiday.name);
@@ -136,6 +144,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
   const closeForm = () => {
     if (submissionInFlight.current) return;
     draftId.current = null;
+    draftYear.current = null;
     setEditing(null);
     setLatestConflict(null);
     setOpen(false);
@@ -146,6 +155,9 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
   };
 
   const save = async () => {
+    if (isYearTransition || hasStaleYearDraft) {
+      return toast.error("Wait for the selected year's holiday calendar before saving changes.");
+    }
     const normalizedName = name.trim();
     const normalizedRegion = region.trim() || "All";
     if (normalizedName.length < 2 || !date) {
@@ -170,6 +182,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
         editSnapshot ? `${normalizedName} updated` : `${normalizedName} added to holidays`,
       );
       draftId.current = null;
+      draftYear.current = null;
       setEditing(null);
       setOpen(false);
       setName("");
@@ -204,11 +217,17 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted-foreground">Company-wide holiday calendar.</p>
         {isAdmin && (
-          <Button size="sm" className="rounded-full" onClick={openForm}>
+          <Button size="sm" className="rounded-full" disabled={isYearTransition} onClick={openForm}>
             <Plus className="mr-1.5 h-4 w-4" /> Add holiday
           </Button>
         )}
       </div>
+
+      {isYearTransition && (
+        <p className="text-sm text-muted-foreground" role="status">
+          Loading holidays for {cursor.y}... Changes are disabled until the calendar is ready.
+        </p>
+      )}
 
       <Tabs defaultValue="list">
         <TabsList>
@@ -218,8 +237,10 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
 
         <TabsContent value="list" className="mt-4">
           <DataCard title={`${list.length} holidays`} description="Sorted by date">
-            {holidaysQuery.isLoading ? (
-              <p className="text-sm text-muted-foreground">Loading holidays...</p>
+            {holidaysQuery.isLoading || isYearTransition ? (
+              <p className="text-sm text-muted-foreground">
+                {isYearTransition ? `Loading holidays for ${cursor.y}...` : "Loading holidays..."}
+              </p>
             ) : holidaysQuery.isError ? (
               <EmptyState
                 title="Could not load holidays"
@@ -264,6 +285,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
                             variant="ghost"
                             size="icon"
                             className="h-8 w-8 rounded-full"
+                            disabled={isYearTransition}
                             onClick={() => openEditForm(h)}
                             aria-label={`Edit ${h.name}`}
                           >
@@ -373,7 +395,12 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
             </Button>
             <Button
               className="rounded-full"
-              disabled={mutation.isPending || latestConflict !== null}
+              disabled={
+                mutation.isPending ||
+                latestConflict !== null ||
+                isYearTransition ||
+                hasStaleYearDraft
+              }
               onClick={() => void save()}
             >
               {editing ? "Save changes" : "Add"}
@@ -382,6 +409,14 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
         }
       >
         <div className="space-y-3">
+          {hasStaleYearDraft && (
+            <div role="alert" className="rounded-xl border border-warning/40 bg-warning/10 p-3">
+              <p className="text-sm font-medium">The calendar year changed</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Close this form and reopen the holiday from the selected year before saving.
+              </p>
+            </div>
+          )}
           {latestConflict && (
             <div role="alert" className="rounded-xl border border-warning/40 bg-warning/10 p-3">
               <p className="text-sm font-medium">A newer version is available</p>

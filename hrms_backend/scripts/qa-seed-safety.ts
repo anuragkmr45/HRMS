@@ -335,7 +335,9 @@ export async function ensureQaPersonaCompanyContexts(
         AND roles.deleted_at IS NULL
       WHERE users.id = ANY($1::uuid[])
         AND users.employment_status = 'active'
-        AND users.deleted_at IS NULL`,
+        AND users.deleted_at IS NULL
+      ORDER BY users.id, roles.role_key, assignments.id
+      FOR UPDATE OF users, assignments, roles`,
     [userIds],
   );
   const eligible = new Set(eligibleUsers.rows.map((row) => `${row.id}:${row.role_key}`));
@@ -404,8 +406,24 @@ export async function ensureQaPersonaCompanyContexts(
        JOIN platform.company_profiles company
          ON company.id = preference.company_id
         AND company.status = 'active'
+       JOIN core.users users
+         ON users.id = preference.user_id
+        AND users.employment_status = 'active'
+        AND users.deleted_at IS NULL
+       JOIN core.user_roles assignments
+         ON assignments.user_id = users.id
+        AND assignments.role_key = preference.active_role
+        AND assignments.status = 'active'
+        AND assignments.deleted_at IS NULL
+        AND assignments.effective_from <= CURRENT_DATE
+        AND (assignments.effective_to IS NULL OR assignments.effective_to >= CURRENT_DATE)
+       JOIN core.roles roles
+         ON roles.role_key = assignments.role_key
+        AND roles.status = 'active'
+        AND roles.deleted_at IS NULL
       WHERE preference.user_id = ANY($1::uuid[])
-        AND company.id = $2`,
+        AND company.id = $2
+      ORDER BY preference.user_id, assignments.id`,
     [userIds, companyId],
   );
   const verifiedByUser = new Map(verified.rows.map((row) => [row.user_id, row]));

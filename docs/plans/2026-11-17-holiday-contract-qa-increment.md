@@ -7,7 +7,8 @@ Prepare the already-integrated Holiday tenant-isolation feature as the first com
 ## Exact Baseline
 
 - Branch: `sprint-25/ten-s25-016-holiday-contract-sync`
-- Base: `origin/release-01` at `b37dfc08f41e9a5bb8d85652ab70e898497405c2`
+- Current verified base (2026-11-19): `origin/release-01` at `2ecb366d16844ce9b9a240e63723804b5112166f`
+- Last pushed PR head: `18e0815c46d4964cd799348cd9887944c0936175`
 - Historical QA tip at intake: `origin/qa` at `2f5651f3c5ea8164ef98e6047d09d49aff3402a4`
 - QA/release divergence at intake: one QA-only commit and 144 release-only commits
 - A dry `git merge-tree --write-tree origin/qa origin/release-01` completed without conflicts and produced tree `bdc0106bd0a5a882e8aee9c77df2f8efad27f1e8`.
@@ -93,7 +94,35 @@ Asset/Report/Expense/Media branches.
 - After the owner confirms the merge, re-fetch the actual release merge SHA and prepare a history-preserving `release-01` to `qa` promotion candidate.
 - Do not merge or deploy `qa` without explicit approval.
 
-## Current Evidence (pre-commit working tree)
+## Current Evidence
+
+- At pushed head `18e0815c46d4964cd799348cd9887944c0936175`, the
+  change-aware verifier passed and trusted changed coverage measured 207/207
+  executable lines and 41/41 decision branches with no unmeasured path.
+- Exact-head senior, security/database and QA review then identified four
+  release blockers: missing Saturday working-week assertions, stale prior-year
+  Holiday mutations during a route transition, insufficient seed persona locks,
+  and guarded-seed Compose/documentation drift. Those review results remain
+  valid evidence against `18e0815`; that SHA is not the final candidate.
+- The current uncommitted review fixes hide stale placeholder rows, disable
+  Holiday mutations while a year changes, and keep an already-open edit draft
+  blocked after cross-year navigation. The frontend Holiday component suite now
+  passes 22/22 tests.
+- Company A Mon-Fri versus Company B Mon-Sat and default Mon-Fri behavior now
+  include explicit Saturday assertions. Focused Holiday/seed units pass 14/14.
+- Persona selection now locks users, role assignments and roles, then rechecks
+  their active authorization state. Tenant B company context uses the same
+  guarded helper instead of an overwrite-on-conflict upsert. Disposable
+  PostgreSQL concurrency/integration evidence passed 22/22 before cleanup.
+- Development and Cloudflare Compose force local guarded-seed mode. QA Compose
+  defaults locally but preserves hosted `APP_ENV=qa`, where its independently
+  provisioned database fingerprint/marker remains mandatory. All three Compose
+  files render; QA runtime contract tests pass 6/6.
+- Backend and frontend typechecks pass. Coverage-engine self-tests pass 83/83.
+  A broad backend unit run passed 688/689 and correctly exposed the temporary
+  QA-mode Compose regression; after correction, its failed QA contract passes
+  in the focused 6/6 rerun. Final exact-commit verification, trusted coverage,
+  CI and independent re-review are still required.
 
 - Backend unit coverage run: 53 files / 610 tests passed; the changed-coverage
   stamp correctly refused the dirty working tree and must be rerun at the commit.

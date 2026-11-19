@@ -15,6 +15,7 @@ const mock = vi.hoisted(() => ({
   isError: false,
   queryError: null as unknown,
   holidayYears: [] as number[],
+  placeholderYears: [] as number[],
   navigate: vi.fn(),
   routeMonth: undefined as string | undefined,
 }));
@@ -34,6 +35,7 @@ vi.mock("@/domains/leave-wfh", () => ({
     return {
       data: { holidays: mock.holidays },
       isLoading: mock.isLoading,
+      isPlaceholderData: mock.placeholderYears.includes(query.year),
       isError: mock.isError,
       error: mock.queryError,
       refetch: mock.refetch,
@@ -78,6 +80,7 @@ afterEach(() => {
   mock.isError = false;
   mock.queryError = null;
   mock.holidayYears = [];
+  mock.placeholderYears = [];
   mock.navigate.mockReset();
   mock.routeMonth = undefined;
 });
@@ -279,6 +282,75 @@ describe("holiday create form retry", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Previous month" }));
     expect(screen.getByRole("heading", { name: "January 2027" })).toBeInTheDocument();
+  });
+
+  it("hides stale holidays and blocks mutations while a new year is loading", () => {
+    mock.holidays = [
+      {
+        id: firstId,
+        name: "December Closing Day",
+        date: "2026-12-31",
+        region: "All",
+        optional: false,
+        expectedVersion: 1,
+      },
+    ];
+    mock.placeholderYears = [2027];
+    function RoutedHolidayPage() {
+      const [month, setMonth] = useState("2026-12");
+      return <HolidaysPage month={month} onMonthChange={setMonth} />;
+    }
+
+    render(<RoutedHolidayPage />);
+    expect(screen.getByRole("button", { name: "Edit December Closing Day" })).toBeEnabled();
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Calendar" }), {
+      button: 0,
+      ctrlKey: false,
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+
+    expect(screen.getByRole("heading", { name: "January 2027" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Loading holidays for 2027");
+    expect(screen.getByRole("button", { name: "Add holiday" })).toBeDisabled();
+    expect(
+      screen.queryByRole("button", { name: "Edit December Closing Day" }),
+    ).not.toBeInTheDocument();
+    expect(mock.mutateAsync).not.toHaveBeenCalled();
+  });
+
+  it("keeps an already-open edit draft blocked after the calendar year changes", () => {
+    mock.holidays = [
+      {
+        id: firstId,
+        name: "December Closing Day",
+        date: "2026-12-31",
+        region: "All",
+        optional: false,
+        expectedVersion: 1,
+      },
+    ];
+    mock.placeholderYears = [2027];
+    function RoutedHolidayPage() {
+      const [month, setMonth] = useState("2026-12");
+      return (
+        <>
+          <button type="button" onClick={() => setMonth("2027-01")}>
+            Switch to 2027
+          </button>
+          <HolidaysPage month={month} onMonthChange={setMonth} />
+        </>
+      );
+    }
+
+    render(<RoutedHolidayPage />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit December Closing Day" }));
+    // A modal correctly hides the background control from the accessibility tree,
+    // but navigation can still change the routed month while the draft is open.
+    fireEvent.click(screen.getByText("Switch to 2027", { selector: "button" }));
+
+    expect(screen.getByText("The calendar year changed")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled();
+    expect(mock.mutateAsync).not.toHaveBeenCalled();
   });
 
   it("keeps calendar navigation usable without a router callback", () => {

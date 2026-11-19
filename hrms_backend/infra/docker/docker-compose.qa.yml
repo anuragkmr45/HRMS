@@ -68,8 +68,11 @@ services:
     build: *backend-build
     environment:
       <<: *backend-environment
+      # Local defaults use APP_ENV=local. A hosted QA env file keeps APP_ENV=qa,
+      # so the seed also requires the independently provisioned DB fingerprint.
       HRMS_QA_SEED_ALLOW: "true"
       HRMS_QA_SEED_CONFIRM_DATABASE: hrms_platform_qa
+      HRMS_QA_SEED_DATABASE_FINGERPRINT: ${HRMS_QA_SEED_DATABASE_FINGERPRINT:-}
     depends_on:
       postgres:
         condition: service_healthy

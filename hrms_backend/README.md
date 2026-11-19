@@ -16,6 +16,8 @@ Standalone Fastify backend for Hawkaii HRMS. This project is extracted from the 
 pnpm install
 pnpm dev:infra:up
 pnpm db:migrate
+HRMS_QA_SEED_ALLOW=true \
+HRMS_QA_SEED_CONFIRM_DATABASE=<local-database-name> \
 pnpm release:seed
 pnpm dev
 ```
@@ -97,6 +99,12 @@ cp .env.qa.example .env.qa
 pnpm docker:qa:up
 pnpm docker:qa:verify
 ```
+
+The development, Cloudflare E2E, and local QA Compose migration services scope
+the guarded seed opt-in and exact database confirmation to that one service.
+They explicitly seed only their container-local PostgreSQL database. Hosted QA
+seeding instead uses `APP_ENV=qa` and requires the independently provisioned
+database marker/fingerprint described in `.env.qa.example`.
 
 Production-style runtime:
 

@@ -1,6 +1,6 @@
 # Data Architecture
 
-Last verified from the repository: 2026-06-30.
+Last verified from the repository: 2026-11-19.
 
 The backend uses PostgreSQL with schema-per-domain ownership. Drizzle schema definitions live in `hrms_backend/src/db/schema.ts`; SQL migrations live in `hrms_backend/src/db/migrations/`.
 
@@ -22,10 +22,10 @@ The backend uses PostgreSQL with schema-per-domain ownership. Drizzle schema def
 
 ## Migration State
 
-There are 25 ordered SQL migrations, ending with:
+There are 67 ordered SQL migrations, ending with:
 
 ```text
-0025_company_scoped_master_policy.sql
+0067_signup_employee_code_sequence.sql
 ```
 
 Migration command:
@@ -39,6 +39,15 @@ Production artifact command:
 
 ```bash
 pnpm db:migrate:prod
+```
+
+The migration runner acquires a PostgreSQL advisory lock, validates the
+filename/checksum ledger, and applies each unapplied file in its own
+transaction. Applied migration bytes and checksums are immutable; verify both
+history and schema drift before promotion:
+
+```bash
+pnpm db:verify:migrations
 ```
 
 ## No Cross-Schema Foreign Keys

@@ -1,6 +1,6 @@
 # Local Development
 
-Last verified from the repository: 2026-06-30.
+Last verified from the repository: 2026-11-19.
 
 ## Requirements
 
@@ -114,6 +114,13 @@ pnpm docker:prod:up
 ```
 
 Use QA/prod Docker commands only with the matching untracked env file and safe non-production secrets unless you are doing an approved production operation.
+
+The development, Cloudflare E2E, and QA Compose migration services pass the
+destructive seed opt-in and exact database name only to the migration
+container. Development and Cloudflare E2E explicitly use `APP_ENV=local`; QA
+Compose defaults to local mode but preserves `APP_ENV=qa` when a hosted QA env
+file is supplied. Hosted QA must also pass the independently provisioned
+database marker/fingerprint check.
 
 ## Common Verification Commands
 

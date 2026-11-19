@@ -1,6 +1,6 @@
 # Database And Data
 
-Last verified from the repository: 2026-06-30.
+Last verified from the repository: 2026-11-19.
 
 The backend uses PostgreSQL with separate schemas for each domain. Drizzle schema definitions live in `hrms_backend/src/db/schema.ts`; SQL migrations live in `hrms_backend/src/db/migrations/`.
 
@@ -50,9 +50,54 @@ Current migration files:
 0023_admin_extended_master_data.sql
 0024_department_cost_center.sql
 0025_company_scoped_master_policy.sql
+0026_attendance_company_scope.sql
+0027_company_scoped_holiday_uniqueness.sql
+0028_finalize_attendance_company_scope.sql
+0029_attendance_command_transactions.sql
+0030_platform_attendance_idempotency_guard.sql
+0031_attendance_command_platform_idempotency_reference.sql
+0032_attendance_legacy_idempotency_unique_index.sql
+0033_attendance_evidence_ledger.sql
+0034_attendance_break_segments_and_completed_state.sql
+0035_attendance_command_provenance.sql
+0036_attendance_shift_templates.sql
+0037_attendance_policy_versions.sql
+0038_attendance_daily_summary_dimensions.sql
+0039_attendance_command_decision_completed_state.sql
+0040_regularization_normalized_items_actions.sql
+0041_enable_postgis_btree_gist.sql
+0042_work_sites_geofences.sql
+0043_geofence_publish_validate.sql
+0044_attendance_location_evidence_runtime.sql
+0045_attendance_geo_policy_modes.sql
+0046_attendance_web_geo_source.sql
+0047_location_access_audit_retention.sql
+0048_attendance_command_client_event_id.sql
+0049_registered_devices.sql
+0050_attendance_mobile_source_channels.sql
+0051_attendance_attestation_evidence.sql
+0052_attendance_projection_rebuild_runs.sql
+0053_attendance_daily_dimension_checks.sql
+0054_attendance_offline_event_inbox.sql
+0055_attendance_offline_sequence_security.sql
+0056_registered_device_key_versions.sql
+0057_attendance_location_retention_actions.sql
+0058_registered_devices_rls.sql
+0059_attendance_payroll_period_locks.sql
+0060_attendance_geo_fallback_reviews.sql
+0061_attendance_geo_fallback_returned_status.sql
+0062_attendance_mobile_evidence_warnings.sql
+0063_cross_schema_reference_integrity.sql
+0064_attendance_open_session_sweep_index.sql
+0065_holiday_company_unique_constraint.sql
+0066_attendance_policy_version_replay_guard.sql
+0067_signup_employee_code_sequence.sql
 ```
 
-`scripts/db-migrate.ts` reads every SQL file in sorted order and applies the combined migration text to `DATABASE_URL`.
+`scripts/db-migrate.ts` reads SQL files in sorted order, acquires a PostgreSQL
+advisory lock, verifies the applied filename/checksum ledger, and applies each
+pending migration in its own transaction. Never edit an applied migration;
+append a new numbered migration instead.
 
 ## Migration Commands
 
@@ -74,6 +119,12 @@ Cross-schema FK guard:
 
 ```bash
 pnpm db:verify:no-cross-schema-fks
+```
+
+Migration history and schema drift checks:
+
+```bash
+pnpm db:verify:migrations
 ```
 
 ## Data Store Modes
