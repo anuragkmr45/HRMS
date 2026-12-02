@@ -1370,6 +1370,9 @@ test("QA holiday operational paths use explicit semantic contracts", () => {
   assert.match(validateSemanticPath("", "hrms_backend/scripts/seed-qa.ts", entrypoint, "base"), /semantic contract passed/);
   assert.match(validateSemanticPath("", "hrms_backend/scripts/seed-qa-data.ts", phase, "base"), /semantic contract passed/);
   assert.match(validateSemanticPath("", "hrms_backend/scripts/seed-release-data.ts", phase, "base"), /semantic contract passed/);
+  assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", validCompose.replace("  migrate:", "  seed:"), "base"), /migrations before/);
+  assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", `${validCompose}\ninvalid: [`, "base"), /could not be parsed/);
+  assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.dev.yml", `${releaseCompose}\n      APP_ENV: production\n`, "base"), /production APP_ENV/);
   assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", compose.replace("pnpm db:migrate && pnpm qa:seed", "pnpm qa:seed"), "base"), /migrations before/);
   assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.dev.yml", releaseCompose.replace("APP_ENV: local", "APP_ENV: qa"), "base"), /container-local/);
   assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", validCompose.replaceAll("HRMS_QA_SEED_DATABASE_FINGERPRINT", "MISSING_DB_TOKEN"), "base"), /fingerprint/);

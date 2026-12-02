@@ -159,10 +159,6 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
   };
 
   const save = async () => {
-    if (unavailableConflict) return;
-    if (isYearTransition || hasStaleYearDraft) {
-      return toast.error("Wait for the selected year's holiday calendar before saving changes.");
-    }
     const normalizedName = name.trim();
     const normalizedRegion = region.trim() || "All";
     if (normalizedName.length < 2 || !date) {

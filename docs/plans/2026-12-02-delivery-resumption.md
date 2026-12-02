@@ -159,3 +159,20 @@ on refresh. Expect preserved draft, unavailable alert, disabled Save and no
 second old-ID mutation. Cancel/reopen Add explicitly submits a fresh ID without
 a version. Component case passed; real PostgreSQL/browser execution and shared
 publication remain pending. Prior 0de2d320 CI does not certify this correction.
+
+### Coverage result and focused correction at ab437356
+
+Standard coverage job 143324912784 completed with 301/305 changed executable
+lines, 65/70 branches and zero unmeasured paths. Missing paths were the
+unavailable/year-change returns inside the private Save callback (lines162–164)
+and validator fallback/parse-error/production-rejection paths. No application
+test failure was reported by that job.
+
+Save is called only by its button, whose disabled conditions already prevent
+those invocations. Removed these redundant callback checks; the actual disabled
+states and their user-visible regression assertions remain unchanged, as do
+backend authorization/version enforcement and submission-in-flight protection.
+Added semantic regressions for missing migration service, malformed YAML and
+production mode in the local Compose contract. Focused semantic test and all
+23 Holiday component tests pass. Full changed coverage still needs a fresh
+revision run and independent review of this disposition.
