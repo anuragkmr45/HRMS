@@ -342,12 +342,16 @@ describe("holiday create form retry", () => {
       );
     }
 
-    render(<RoutedHolidayPage />);
+    const { rerender } = render(<RoutedHolidayPage />);
     fireEvent.click(screen.getByRole("button", { name: "Edit December Closing Day" }));
     // A modal correctly hides the background control from the accessibility tree,
     // but navigation can still change the routed month while the draft is open.
     fireEvent.click(screen.getByText("Switch to 2027", { selector: "button" }));
 
+    expect(screen.getByText("The calendar year changed")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled();
+    mock.placeholderYears = [];
+    rerender(<RoutedHolidayPage />);
     expect(screen.getByText("The calendar year changed")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled();
     expect(mock.mutateAsync).not.toHaveBeenCalled();

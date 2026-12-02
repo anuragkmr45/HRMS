@@ -1720,8 +1720,17 @@ function validateGuardedSeedCompose(path, content, seedCommand) {
   requireSemanticText(path, migrationService, /HRMS_QA_SEED_ALLOW:/, "Seed opt-in must be scoped to the migration service");
   requireSemanticText(path, migrationService, /HRMS_QA_SEED_CONFIRM_DATABASE:/, "Seed database confirmation is required");
   if (path.endsWith("docker-compose.qa.yml")) {
-    requireSemanticText(path, content, /APP_ENV:\s*\$\{APP_ENV:-local\}/, "QA Compose must default locally while preserving hosted QA mode");
-    requireSemanticText(path, content, /HRMS_QA_SEED_DATABASE_FINGERPRINT\s*:/, "Hosted QA seed must receive its database fingerprint");
+    // Compose resolves YAML aliases and service overrides without starting any
+    // containers. Disable interpolation/env files so ambient secrets are never
+    // included in its output or a validation error.
+    const parsed = spawnSync("docker", ["compose", "--env-file", "/dev/null", "-p", "hrms-semantic-check", "-f", "-", "config", "--no-interpolate", "--no-env-resolution", "--no-path-resolution", "--format", "json"], {
+      input: content, encoding: "utf8", timeout: 30000, maxBuffer: 4 * 1024 * 1024,
+    });
+    if (parsed.status !== 0) semanticFailure(path, "QA Compose effective configuration could not be parsed");
+    const services = JSON.parse(parsed.stdout).services;
+    const environment = (services["hawkaii-hrms-migrate"] ?? services.migrate)?.environment;
+    if (environment?.APP_ENV !== "${APP_ENV:-local}") semanticFailure(path, "QA Compose must default locally while preserving hosted QA mode");
+    if (environment?.HRMS_QA_SEED_DATABASE_FINGERPRINT !== "${HRMS_QA_SEED_DATABASE_FINGERPRINT:-}") semanticFailure(path, "Hosted QA seed must receive its database fingerprint");
   } else {
     requireSemanticText(path, migrationService, /APP_ENV:\s*local/, "Compose seed must explicitly target its container-local database");
   }

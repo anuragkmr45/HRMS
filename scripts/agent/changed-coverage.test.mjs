@@ -1351,14 +1351,18 @@ test("unsupported package and deployment config changes fail instead of passing 
 
 test("QA holiday operational paths use explicit semantic contracts", () => {
   const compose = `x-backend-environment: &backend-environment\n  APP_ENV: \${APP_ENV:-local}\nservices:\n  postgres:\n  valkey:\n  migrate:\n    command: ["sh", "-lc", "pnpm db:migrate && pnpm qa:seed"]\n    environment:\n      <<: *backend-environment\n      HRMS_QA_SEED_ALLOW: "true"\n      HRMS_QA_SEED_CONFIRM_DATABASE: "hrms_platform_qa"\n      HRMS_QA_SEED_DATABASE_FINGERPRINT: \${HRMS_QA_SEED_DATABASE_FINGERPRINT:-}\n`;
-  const releaseCompose = compose
+  const validCompose = compose
+    .replace("  postgres:\n", "  postgres:\n    image: postgres:16\n")
+    .replace("  valkey:\n", "  valkey:\n    image: valkey/valkey:9\n")
+    .replace("  migrate:\n", "  migrate:\n    image: alpine:3\n");
+  const releaseCompose = validCompose
     .replace("pnpm qa:seed", "pnpm release:seed")
     .replace("      <<: *backend-environment\n", "      APP_ENV: local\n");
   const migration = `BEGIN;\nDROP INDEX IF EXISTS holidays_name_date_unique;\nCREATE UNIQUE INDEX holidays_company_name_date_unique ON leave_wfh.holidays (company_id, lower(name), holiday_date) WHERE deleted_at IS NULL;\nCOMMIT;`;
   const safety = `HRMS_QA_SEED_ALLOW; only isolated local or QA; HRMS_QA_SEED_CONFIRM_DATABASE; rethrowAfterQaSeedRollback`;
   const entrypoint = `runGuardedQaSeed({ preflight: async () => {}, releaseSeed: async () => {}, extrasSeed: async () => {} });`;
   const phase = `await client.query("BEGIN");\nawait client.query("COMMIT");\nawait rethrowAfterQaSeedRollback(client, error);\nawait client.end();`;
-  assert.match(validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", compose, "base"), /semantic contract passed/);
+  assert.match(validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", validCompose, "base"), /semantic contract passed/);
   assert.match(validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.dev.yml", releaseCompose, "base"), /semantic contract passed/);
   assert.match(validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.cloudflare-e2e.yml", releaseCompose, "base"), /semantic contract passed/);
   assert.match(validateSemanticPath("", "hrms_backend/src/db/migrations/0065_holiday_company_unique_constraint.sql", migration, "base"), /semantic contract passed/);
@@ -1368,10 +1372,12 @@ test("QA holiday operational paths use explicit semantic contracts", () => {
   assert.match(validateSemanticPath("", "hrms_backend/scripts/seed-release-data.ts", phase, "base"), /semantic contract passed/);
   assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", compose.replace("pnpm db:migrate && pnpm qa:seed", "pnpm qa:seed"), "base"), /migrations before/);
   assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.dev.yml", releaseCompose.replace("APP_ENV: local", "APP_ENV: qa"), "base"), /container-local/);
-  assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", compose.replaceAll("HRMS_QA_SEED_DATABASE_FINGERPRINT", "MISSING_DB_TOKEN"), "base"), /fingerprint/);
+  assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", validCompose.replaceAll("HRMS_QA_SEED_DATABASE_FINGERPRINT", "MISSING_DB_TOKEN"), "base"), /fingerprint/);
+  assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", validCompose.replace("      HRMS_QA_SEED_DATABASE_FINGERPRINT:", "      # HRMS_QA_SEED_DATABASE_FINGERPRINT:"), "base"), /fingerprint/);
+  assert.throws(() => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", `${validCompose}\n      APP_ENV: local\n`, "base"), /hosted QA mode/);
   assert.throws(
-    () => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", `${compose}\\n      APP_ENV: production`, "base"),
-    /production APP_ENV/
+    () => validateSemanticPath("", "hrms_backend/infra/docker/docker-compose.qa.yml", `${validCompose}\n      APP_ENV: production\n`, "base"),
+    /hosted QA mode/
   );
   assert.throws(() => validateSemanticPath("", "hrms_backend/src/db/migrations/0065_holiday_company_unique_constraint.sql", migration.replace("company_id", "name"), "base"), /company_id/);
 });

@@ -15,6 +15,7 @@ const managedEnvironment = [
   "EMAIL_DELIVERY_MODE",
   "JWT_ACCESS_SECRET",
   "JWT_REFRESH_SECRET",
+  "HRMS_QA_SEED_DATABASE_FINGERPRINT",
 ] as const;
 const originalEnvironment = Object.fromEntries(
   managedEnvironment.map((key) => [key, process.env[key]]),
@@ -38,6 +39,7 @@ function effectiveCompose(envFile: string): Record<string, ComposeService> {
   delete env.APP_ENV;
   delete env.NODE_ENV;
   delete env.CLOUDINARY_MOCK_UPLOADS;
+  delete env.HRMS_QA_SEED_DATABASE_FINGERPRINT;
   const output = execFileSync(
     "docker",
     [
@@ -81,6 +83,16 @@ async function loadConfig(environment: Record<string, string>) {
 afterEach(restoreEnvironment);
 
 describe("QA Compose effective runtime configuration", () => {
+  it("isolates fixture fingerprints from exported shell configuration", () => {
+    process.env.HRMS_QA_SEED_DATABASE_FINGERPRINT = "synthetic-ambient-fingerprint";
+    expect(effectiveCompose("/dev/null")["hawkaii-hrms-migrate"]?.environment)
+      .toMatchObject({ HRMS_QA_SEED_DATABASE_FINGERPRINT: "" });
+    expect(effectiveCompose(".env.qa.example")["hawkaii-hrms-migrate"]?.environment)
+      .toMatchObject({
+        HRMS_QA_SEED_DATABASE_FINGERPRINT: "replace-with-qa-database-fingerprint",
+      });
+  });
+
   it("resolves mock-safe local defaults without exposing the seed opt-in to long-running services", () => {
     const services = effectiveCompose("/dev/null");
     for (const name of ["hawkaii-hrms-api", "hawkaii-hrms-migrate", "hawkaii-hrms-outbox-worker"]) {
