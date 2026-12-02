@@ -524,43 +524,55 @@ describe("holiday create form retry", () => {
     expect(mock.refetch).toHaveBeenCalledTimes(1);
   });
 
-  it("preserves a removed holiday draft and blocks retries until the form is closed", async () => {
-    mock.holidays = [
-      {
-        id: firstId,
-        name: "Removed Holiday",
-        date: "2026-12-01",
-        region: "IN",
-        optional: false,
-        expectedVersion: 2,
-      },
-    ];
-    const conflict = Object.assign(new Error("Conflict"), {
-      status: 409,
-      details: { reason: "stale_version" },
-    });
-    Object.setPrototypeOf(conflict, (await import("@/shared/api")).ApiError.prototype);
-    mock.mutateAsync.mockRejectedValueOnce(conflict);
-    mock.refetch.mockResolvedValueOnce({ data: { holidays: [] } });
+  it.each([409, 404])(
+    "preserves an unavailable holiday draft after HTTP %s and blocks retries until closed",
+    async (status) => {
+      mock.holidays = [
+        {
+          id: firstId,
+          name: "Removed Holiday",
+          date: "2026-12-01",
+          region: "IN",
+          optional: false,
+          expectedVersion: 2,
+        },
+      ];
+      const conflict = Object.assign(new Error("Conflict"), {
+        status,
+        details: status === 409 ? { reason: "stale_version" } : undefined,
+      });
+      Object.setPrototypeOf(conflict, (await import("@/shared/api")).ApiError.prototype);
+      mock.mutateAsync.mockRejectedValueOnce(conflict);
+      mock.refetch.mockResolvedValueOnce({
+        data: { holidays: status === 404 ? mock.holidays : [] },
+      });
 
-    render(<HolidaysPage />);
-    fireEvent.click(screen.getByRole("button", { name: "Edit Removed Holiday" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+      render(<HolidaysPage />);
+      fireEvent.click(screen.getByRole("button", { name: "Edit Removed Holiday" }));
+      fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
-    await waitFor(() =>
-      expect(screen.getByText("Holiday removed or unavailable")).toBeInTheDocument(),
-    );
-    expect(screen.queryByText("A newer version is available")).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Name")).toHaveValue("Removed Holiday");
-    expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
-    expect(mock.mutateAsync).toHaveBeenCalledTimes(1);
-    expect(mock.toastError.mock.calls[0]?.[0]).toContain("removed or unavailable");
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
-    fireEvent.click(screen.getByRole("button", { name: "Add holiday" }));
-    expect(screen.queryByText("Holiday removed or unavailable")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^Add$/ })).toBeEnabled();
-  });
+      await waitFor(() =>
+        expect(screen.getByText("Holiday removed or unavailable")).toBeInTheDocument(),
+      );
+      expect(screen.queryByText("A newer version is available")).not.toBeInTheDocument();
+      expect(screen.getByLabelText("Name")).toHaveValue("Removed Holiday");
+      expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled();
+      fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+      expect(mock.mutateAsync).toHaveBeenCalledTimes(1);
+      expect(mock.toastError.mock.calls[0]?.[0]).toContain("removed or unavailable");
+      fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+      vi.mocked(crypto.randomUUID).mockReset().mockReturnValue(secondId);
+      fireEvent.click(screen.getByRole("button", { name: "Add holiday" }));
+      expect(screen.queryByText("Holiday removed or unavailable")).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /^Add$/ })).toBeEnabled();
+      mock.mutateAsync.mockResolvedValueOnce({});
+      fillHoliday("Replacement Holiday");
+      fireEvent.click(screen.getByRole("button", { name: /^Add$/ }));
+      await waitFor(() => expect(mock.mutateAsync).toHaveBeenCalledTimes(2));
+      expect(mock.mutateAsync.mock.calls[1]?.[0].id).toBe(secondId);
+      expect(mock.mutateAsync.mock.calls[1]?.[0].input).not.toHaveProperty("expected_version");
+    },
+  );
 
   it("keeps the same ID and draft after a network error, refetches, and resets only after confirmed success", async () => {
     mock.mutateAsync

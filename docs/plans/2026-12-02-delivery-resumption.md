@@ -144,3 +144,18 @@ passed. Backend and trusted coverage jobs were confirmed in progress on
 because port 56380 was occupied, before any test execution. GitHub rejected
 its retry while workflow 46839462190 remained in progress; retry once after
 the workflow finishes. Those runs do not certify this follow-up change.
+
+### Direct not-found recovery
+
+Senior/security review at 0de2d320 confirmed deletion before Save yields HTTP
+404 directly. Unavailable recovery now also handles an existing-edit ApiError
+404, even when refetch contains stale matching data. Its component case failed
+before the fix; the revised suite passes 23/23. Both 404 and 409 cases now
+close/reopen Add, submit it and assert a fresh ID without expected_version.
+
+Pending shared case QAI-H12 (P1, owner Anurag Kumar): remove an opened holiday
+before Save; return 404 with no stale-version reason and stale matching data
+on refresh. Expect preserved draft, unavailable alert, disabled Save and no
+second old-ID mutation. Cancel/reopen Add explicitly submits a fresh ID without
+a version. Component case passed; real PostgreSQL/browser execution and shared
+publication remain pending. Prior 0de2d320 CI does not certify this correction.

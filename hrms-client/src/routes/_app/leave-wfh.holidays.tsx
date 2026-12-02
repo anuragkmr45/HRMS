@@ -201,11 +201,13 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
         error.status === 409 &&
         error.details?.reason === "stale_version";
       const refreshed = await holidaysQuery.refetch();
-      if (staleEdit) {
+      const unavailableEdit =
+        Boolean(editSnapshot) && error instanceof ApiError && error.status === 404;
+      if (staleEdit || unavailableEdit) {
         const latest = holidaysFromResponse(refreshed.data).find(
           (holiday) => holiday.id === editSnapshot?.id,
         );
-        if (latest) {
+        if (latest && !unavailableEdit) {
           setLatestConflict(latest);
         } else {
           setUnavailableConflict(true);
