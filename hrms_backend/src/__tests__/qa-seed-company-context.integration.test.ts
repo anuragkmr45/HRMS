@@ -544,6 +544,16 @@ describe.skipIf(!databaseUrl)("QA seed deterministic company boundary", () => {
         expectedState: "active",
       }),
     ],
+    [
+      "built-in role deactivation",
+      (_assignmentId: string) => ({
+        sql: "UPDATE core.roles SET status = 'inactive' WHERE role_key = $1",
+        values: [Roles.Admin],
+        verifySql: "SELECT status AS state FROM core.roles WHERE role_key = $1",
+        verifyValues: [Roles.Admin],
+        expectedState: "active",
+      }),
+    ],
   ])("holds persona authorization locks against concurrent %s", async (_label, mutationFor) => {
     await ensureReleaseBuiltinRoles(client);
     const assignmentId = randomUUID();

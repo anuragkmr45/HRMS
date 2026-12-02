@@ -79,6 +79,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<HolidayView | null>(null);
   const [latestConflict, setLatestConflict] = useState<HolidayView | null>(null);
+  const [unavailableConflict, setUnavailableConflict] = useState(false);
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [region, setRegion] = useState("");
@@ -122,6 +123,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
   );
 
   const openForm = () => {
+    setUnavailableConflict(false);
     setEditing(null);
     setLatestConflict(null);
     draftId.current = createId();
@@ -130,6 +132,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
   };
 
   const openEditForm = (holiday: HolidayView) => {
+    setUnavailableConflict(false);
     draftId.current = holiday.id;
     draftYear.current = cursor.y;
     setEditing(holiday);
@@ -143,6 +146,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
 
   const closeForm = () => {
     if (submissionInFlight.current) return;
+    setUnavailableConflict(false);
     draftId.current = null;
     draftYear.current = null;
     setEditing(null);
@@ -155,6 +159,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
   };
 
   const save = async () => {
+    if (unavailableConflict) return;
     if (isYearTransition || hasStaleYearDraft) {
       return toast.error("Wait for the selected year's holiday calendar before saving changes.");
     }
@@ -200,7 +205,15 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
         const latest = holidaysFromResponse(refreshed.data).find(
           (holiday) => holiday.id === editSnapshot?.id,
         );
-        if (latest) setLatestConflict(latest);
+        if (latest) {
+          setLatestConflict(latest);
+        } else {
+          setUnavailableConflict(true);
+          toast.error(
+            "This holiday was removed or unavailable after refresh. Your draft is preserved; close this form and check the calendar before continuing.",
+          );
+          return;
+        }
       }
       toast.error(
         staleEdit
@@ -397,6 +410,7 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
               className="rounded-full"
               disabled={
                 mutation.isPending ||
+                unavailableConflict ||
                 latestConflict !== null ||
                 isYearTransition ||
                 hasStaleYearDraft
@@ -409,6 +423,14 @@ export function HolidaysPage({ month, onMonthChange }: HolidaysPageProps = {}) {
         }
       >
         <div className="space-y-3">
+          {unavailableConflict && (
+            <div role="alert" className="rounded-xl border border-warning/40 bg-warning/10 p-3">
+              <p className="text-sm font-medium">Holiday removed or unavailable</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Your draft is preserved. Close this form and check the calendar before continuing.
+              </p>
+            </div>
+          )}
           {hasStaleYearDraft && (
             <div role="alert" className="rounded-xl border border-warning/40 bg-warning/10 p-3">
               <p className="text-sm font-medium">The calendar year changed</p>

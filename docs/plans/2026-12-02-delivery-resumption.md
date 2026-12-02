@@ -111,3 +111,36 @@ The complete validator regression suite passed 83/83 in 51.4 seconds after
 the effective-Compose correction. Sensitive-file guard, diff integrity and
 frontend test formatting checks also passed. This does not replace the full
 application coverage gate or final independent review.
+
+## QA recovery follow-up
+
+Independent QA reviewer `/root/holiday_candidate_qa_4ab8` found a misleading
+removed-holiday oracle at revision 4ab8dbaf: a stale-version conflict whose
+refresh no longer contained the row still enabled Save and claimed a latest
+version was loaded. The revised regression failed before the correction.
+The form now preserves the draft, explicitly reports removal/unavailability,
+disables submission of that ID and lets Cancel return to the calendar. It
+does not recreate the missing holiday. Holiday components pass 22/22, focused
+lint passes with existing fast-refresh warnings, and both package typechecks
+pass. Final revision review and real-browser execution remain pending.
+
+Pending case QAI-H11 (P1, owner Anurag Kumar): edit a versioned holiday;
+receive stale-version 409; refresh returns no matching row. Expect preserved
+fields, removed/unavailable alert, disabled Save, exactly one attempted
+mutation, and no claim that a latest version was loaded. Cancel and reopen
+Add: unavailable state cleared; no old-ID retry or implicit recreation.
+Component execution passed; shared publication and real API browser result
+remain pending.
+
+Added the built-in-role deactivation variant to the existing PostgreSQL
+authorization-lock case: while seeding holds its transaction, concurrent
+`core.roles` deactivation must time out with 55P03 and leave role state active
+after rollback. This case is Not Tested until disposable PostgreSQL or new CI
+executes it. Do not count its presence as a passed database check.
+
+PR #134 was made draft and pushed at 4ab8dbaf. Repository and frontend CI
+passed. Backend and trusted coverage jobs were confirmed in progress on
+2026-12-02. Standard coverage job 143316065143 failed during container setup
+because port 56380 was occupied, before any test execution. GitHub rejected
+its retry while workflow 46839462190 remained in progress; retry once after
+the workflow finishes. Those runs do not certify this follow-up change.

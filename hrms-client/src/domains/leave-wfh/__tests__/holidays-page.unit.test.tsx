@@ -524,7 +524,7 @@ describe("holiday create form retry", () => {
     expect(mock.refetch).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps the draft editable when a stale holiday was removed during refresh", async () => {
+  it("preserves a removed holiday draft and blocks retries until the form is closed", async () => {
     mock.holidays = [
       {
         id: firstId,
@@ -547,9 +547,19 @@ describe("holiday create form retry", () => {
     fireEvent.click(screen.getByRole("button", { name: "Edit Removed Holiday" }));
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
-    await waitFor(() => expect(mock.refetch).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(screen.getByText("Holiday removed or unavailable")).toBeInTheDocument(),
+    );
     expect(screen.queryByText("A newer version is available")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Save changes" })).toBeEnabled();
+    expect(screen.getByLabelText("Name")).toHaveValue("Removed Holiday");
+    expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+    expect(mock.mutateAsync).toHaveBeenCalledTimes(1);
+    expect(mock.toastError.mock.calls[0]?.[0]).toContain("removed or unavailable");
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add holiday" }));
+    expect(screen.queryByText("Holiday removed or unavailable")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Add$/ })).toBeEnabled();
   });
 
   it("keeps the same ID and draft after a network error, refetches, and resets only after confirmed success", async () => {
