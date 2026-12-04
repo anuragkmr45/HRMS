@@ -1,5 +1,18 @@
 # Authentication and Authorization Remediation Plan
 
+## Current Planning Refinement — 2026-11-10
+
+Read the [current authentication/Sprint 25 proposal](../discovery/authentication-remediation-2026-11-10.md) before implementing this historical plan. It maps all 36 current findings, eight local synthetic reproductions, database/transaction/session/abuse designs, whole-feature review loops and deduplicated tasks to Anurag Kumar. Runtime fixes remain open; historic passes below are not evidence for the new cases.
+
+- R0.4's signup-path containment is insufficient: the separate resend path can bind a caller to a foreign pending company; old setup/reset capabilities can also override lifecycle decisions. See AUTH-RV-01–04 and AUTH-S25-001/002.
+- Prefer PostgreSQL-authoritative sessions and account authorization versions after retiring all legacy auth/core snapshot writers. The Redis per-user index below is an alternative/containment, not the final authority or an additional duplicate implementation.
+- DEC-002/003/005 supersede simultaneous memberships/company switching. Plan sequential employer accounts, immutable original-company history and approved transfer; identity assurance and transfer exception remain open.
+- Owner decisions DEC-030–032 (2026-11-10): platform approves company/domain authority; backend uses all currently assigned company roles; sensitive privileged actions require password recheck at launch, while MFA is deferred. Replace the unconditional R3.1/G-D MFA launch expectation below with that approved scope. Challenge lifetime/action matrix still needs refinement.
+- Production continuation uses restricted server-side/HttpOnly capability handling, never restored raw successor-token echo or Web Storage. See BIZ-S25-007 and the current proposal for rollback, failure and real-browser acceptance.
+
+Historical sections and execution records below are preserved as dated evidence, not rewritten as newly passing remediation.
+
+
 ## Safety and sequencing principles
 
 1. Preserve the baseline and existing uncommitted architecture artifacts; do not commit automatically.

@@ -11,7 +11,7 @@
 - Media/email/Valkey impact.
 - Verification commands run.
 - Known risks or blockers.
-- Suggested test cases.
+- Complete task-linked test cases published in the shared sprint sheet under [task-tracker rules](task-tracker.md), including approved expected outcomes, actual results/evidence and explicit unexecuted cases. Reconcile discussion-stage cases with implemented branches; case titles or repository links alone are insufficient.
 
 ## QA Execution Order
 

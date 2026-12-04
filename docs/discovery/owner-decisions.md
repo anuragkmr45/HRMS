@@ -66,3 +66,40 @@ These answers were explicitly approved in three grouped clarification replies du
 | DEC-029 | EMS checklist completion requires complete required evidence. Each materially changed published employee-policy version needs its own acknowledgement. | Approved 2026-11-10. BIZ-S25-021/022; evidence exemptions, materiality, publication deadlines and founding-Admin verification remain DEC-Q05/DEC-BQ12/13. |
 
 The 13 follow-up questions DEC-BQ01–13 are maintained with recommendations and affected cards in [business-rule review](business-rule-gaps-2026-11-10.md#decisions-still-required). They supplement DEC-Q01/02/03/04/05/09/10/11/13 rather than replace identity/privacy/retention decisions. Unknown numerical leave entitlements, SLA hours, overtime/payroll deductions and approver exceptions must not be guessed from current code.
+
+## Authentication Checkpoint — 2026-11-10
+
+These answers were explicitly supplied in the authentication planning conversation. They define target behavior; no implementation or passing QA is implied.
+
+| ID | Owner-approved requirement | Remaining detail / affected work |
+| --- | --- | --- |
+| DEC-030 | A new company's first Admin requires **platform approval after company/domain verification**. Verified mailbox ownership alone does not authorize claiming that company. | Verification evidence, platform reviewer authority, rejection/appeal and founding-Admin document handling remain to refine. Do not invent a bypass of DEC-007 or an unsupported platform Admin permission. AUTH-S25-001; BIZ-S25-007; TEN-S25-031. |
+| DEC-031 | Backend access uses **all currently assigned roles** in the person's company. Selecting Employee or another UI role does not restrict the account to that one role. | Company/resource ownership, current role status, independent approval, self-processing denial and sensitive-action assurance still apply. Role preference cannot grant an unassigned role. TEN-S25-005/016/019/030. |
+| DEC-032 | At the first SaaS launch, sensitive privileged Admin/HR/Finance actions require **password recheck**. **MFA is planned later**. | Define the protected-action matrix, challenge lifetime/reuse, revocation, replay and lost-response recovery before implementation. No MFA provider or MFA launch gate is approved. AUTH-S25-007; TEN-S25-005/019/028/031. |
+
+The [authentication remediation proposal](authentication-remediation-2026-11-10.md#business-rules-and-questions) records AUTH-Q01–08, mapping the first three answers to these decisions and preserving open DEC-Q/DEC-BQ details. No answer here resolves the previous-HR-unavailable transfer exception, identity proof formats/retention, founding-Admin proof reviewer, or numeric session/budget policies.
+
+
+## Email Communication Checkpoint — 2026-11-11
+
+These are product-owner answers from the email-system discussion. They are target requirements, not assertions that the current application or providers satisfy them. The [full discovery proposal](email-communication-requirements-2026-11-11.md) separates current source from target behavior and lists MAIL-Q01–10, including resolved and deferred follow-ups.
+
+| ID | Owner-approved requirement | Remaining detail / affected work |
+| --- | --- | --- |
+| DEC-033 | Security email is mandatory; company Admins may configure workflow email. | Define exact security-event catalogue and non-weakening floor; DEC-013/015 apply. |
+| DEC-034 | Approval actions notify the current approver immediately, then use timed reminders and escalation. | Cadence, quiet hours, escalation recipients and stop conditions are open. |
+| DEC-035 | Company Admins control approved company-facing templates and sender branding; the platform locks security content. | Versioned company overrides and safe template rendering required. |
+| DEC-036 | A successful business action remains successful if email fails; authorized staff see status and the system retries automatically. | Define bounded retry, uncertain send outcome and repair authority. |
+| DEC-037 | During registration each company connects its own sending provider and verifies the domain/sender before company mail is enabled. | Initial signup verification sender and provider setup/resume order remain open; DEC-030 still requires platform approval. |
+| DEC-038 | Launch providers are Brevo, Resend, Amazon SES and SendGrid. Postmark and Mailgun are later. | Resend is retained as an optional target connector by this later answer, superseding the earlier removal idea. Current code is global Resend-only; no SendGrid connector was found. |
+| DEC-039 | If a company's provider disconnects, hold company mail and email-dependent setup/reset, show authorized in-app recovery alerts, and do not silently substitute a Hawkaii sender for company mail. Hawkaii may send its own incident notice to preverified recovery contacts where deliverable. | Define exact hold/recovery and independent platform notification channel. |
+| DEC-040 | Email recipients sign in to HRMS to respond; replies to workflow email do not mutate requests or tickets. | Deep links must reauthorize current actor, company and resource state. |
+| DEC-041 | Security sign-in email is for new or unusual sign-ins, not every successful sign-in. | Define detection criteria and anti-flood controls. |
+| DEC-042 | An active employee's payroll-release email opens that exact payslip in HRMS after sign-in. | Pay run, payslip page, release event and current access policy do not exist yet. |
+| DEC-043 | After payroll release, a former employee receives an ordinary, unencrypted payslip PDF attachment by email at a verified personal address. | Owner rejected password-protected PDF. Address absence/bounce, correction, retention and release authority remain open; sent attachment cannot be recalled. |
+| DEC-044 | Collect and verify the employee's personal email during onboarding, separately from company work-login email. | DEC-046 resolves the initial activation gate. Reverify changes before use. |
+| DEC-045 | Collect and verify a company recovery email and phone during registration. | Phone alerting needs an SMS/voice decision and implementation; provider-outage email may fail if recipient mailbox is unavailable. |
+| DEC-046 | Employee activation and normal login are blocked until the personal email collected at onboarding is verified. | Restricted pre-activation verification journey is proposed in the email discovery document; exact challenge/recovery design remains open. This adds to, not replaces, DEC-007 document checks. |
+| DEC-047 | The Accounts or Finance team may authorize final payslip release after review. | The owner deferred salary-spreadsheet details until payslip planning. Independent preparer/releaser, correction authority and exact permission mapping remain open. |
+
+The owner described present payroll practice as salary figures in a spreadsheet and manual email sending. That is operational context, not approval of a specific import schema, salary calculation or PDF template. The owner deferred spreadsheet details until a later payslip planning step; DEC-047 establishes Accounts/Finance release authority only.

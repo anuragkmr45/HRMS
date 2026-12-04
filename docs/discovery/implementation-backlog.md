@@ -39,6 +39,10 @@ Trace chain for each item: decision/rule → journey → source path → propose
 
 ## Priority and confidence register
 
+Storage refinement (2026-11-10 at `87618f88`): [R2 document review and proposed design](r2-document-storage-remediation-2026-11-10.md) extends SAAS-DOC-011 / SAAS-FIN-012 / DOC-URL-027 / MEDIA-CONS-026 without duplicating their canonical findings. Additional source-confirmed gaps include expense/Admin-logo/export document flush omissions, old EMS proof state omitted on replacement, request-level upload deduplication, non-durable read audit, swallowed provider-delete errors, client-declared content/integrity and Cloudinary transformation coupling. Failure scenarios and hosted public access remain unexecuted. The owner requested Cloudinary removal and private R2; shared document lifecycle/SQL writer redesign with targeted consumer fixes is the recommendation, not current runtime behavior.
+
+Sprint 25 additions R2-S25-001 (adapter/removal, 8 SP), R2-S25-002 (bounded actual-content processing, 8 SP), R2-S25-003 (durable access audit, 5 SP) and QA-R2-S25-001 (independent boundary/browser/capacity acceptance, 8 SP) are assigned to Anurag Kumar. Existing upload/delete/access/expense tickets receive the related acceptance refinements; foundation/export work stays under TEN-S25-001/029. Estimates are provisional and overlapping effort must be removed during refinement. No customer-object migration is required prelaunch; development migrations/contracts/recovery still need implementation. See the linked review for evidence, dependencies and executable acceptance expectations.
+
 P0 blocks the planned multi-tenant SaaS launch; P1 is a required domain/operational design or verification gate before broad release; P2 is a focused investigation or UX follow-up. Confidence describes the **current finding**, not the proposed solution. `Reproduced` is limited to the named local environment.
 
 | Priority | IDs | Confidence and principal limitation |
@@ -85,3 +89,11 @@ QA-S25-003 owns missing frontend unit/component and changed-line coverage toolin
 | BIZ-S25-024 | Validate real business dates and probation extension chronology | P1 | New domain rule | Recommended boundary invariant; probation chronology pending DEC-BQ12 |
 
 Existing gaps refined: BIZ-S25-001 -> TS-INT-008; 002 -> SAAS-CAL-009; 003 -> LV-INT-015; 004 -> NOTIF-COV-021; 005 -> AUTH-OBS-003/AUTH-REV-025; 006 -> LV-UX-010; 007 -> AUTH-OBS-002/MEDIA-CONS-026. DEC-021–029 answer correction authority, normal WFH, effective leave policy, net-paid expense settlement, asset custody, helpdesk priority, returned requests and EMS evidence/version acknowledgement. Cards still name unresolved details and deterministic unit plus real boundary/browser cases. [QA review](../../qa-artifacts/hrms/business-rules-2026-11-10/verification.md) records the limited evidence and Not-run application cases.
+
+## Communication Reconciliation — 2026-11-11
+
+[Email automation gap analysis](email-automation-sprint-25-backlog.md) refines NOTIF-COV-021 / BIZ-S25-004 and the existing tenant-settings, auth-delivery, worker, recipient, proof-gate and lifecycle cards. It records the missing operational consumers behind seven templates/eight channel keys, four company-owned provider connectors and added module/payslip notices. Sixteen existing cards enhanced and 34 future delivery/QA cards added to Sprint 25, all Anurag Kumar. New task estimates exclude shared foundations already counted. Code/provider/browser behavior is unexecuted; spreadsheet and other policy gaps stay Needs decision.
+
+## Supplied Static Audit Reconciliation — 2026-11-11
+
+[Thirty-item reconciliation](audit-findings-sprint-25-reconciliation-2026-11-11.md) links every supplied issue to existing or new Sprint 25 cards. New explicit slices cover EMS isolation, licence principal/product/seat/offline boundaries, contextual money validation, atomic leave reservation, core lifecycle/hierarchy/import, strict exports, public health detail and legacy worker safety. Twenty-nine existing cards receive source/acceptance refinements. DEC-031 role union is approved, not an active-role defect; hard-delete guards, session ordering and health exposure are qualified. The supplied 444-row review claim is not a new independent coverage result. No runtime fixes or tests executed.

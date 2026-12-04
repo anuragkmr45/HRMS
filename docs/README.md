@@ -50,7 +50,10 @@ New developers should start with the KT pack:
 
 ## Sprint 25 Remediation And QA Completion
 
+- [QA integration assessment and phases — 2026-11-17](qa/sprint-25-qa-integration-2026-11-17.md): current PR/revision inventory, frontend/API gaps, theme guidance, migration conflicts, phased feature delivery and actual versus pending regression evidence.
+
 - [Sprint 25 SaaS delivery backlog](discovery/sprint-25-saas-remediation.md): all 35 findings, ten workstreams, sole owner Anurag Kumar and modular test contracts.
+- [R2 document-storage review](discovery/r2-document-storage-remediation-2026-11-10.md): source-backed file/metadata/access/replacement failures, proposed private R2 lifecycle and Sprint 25 implementation/QA refinements. Proposed architecture, not deployed behavior.
 - [Test and QA completion](agent/test-and-qa-completion.md): meaningful unit inputs/outputs, changed executable line and branch coverage, independent review and PR evidence.
 
 
@@ -59,3 +62,29 @@ New developers should start with the KT pack:
 - [Sprint 25 business rules](discovery/business-rule-gaps-2026-11-10.md): seven existing gaps, 17 additional gaps/policy questions, approved decisions and proposed test oracles.
 - [Owner decisions](discovery/owner-decisions.md): DEC-021–029, including the normal-WFH refinement, with unresolved policy retained.
 - [Business-rule QA evidence](../qa-artifacts/hrms/business-rules-2026-11-10/verification.md): actual documentation checks and unexecuted application verification.
+
+
+## Email Communication Discovery — 2026-11-11
+
+- [Company email communication and payslip-delivery requirements](discovery/email-communication-requirements-2026-11-11.md): owner-approved target rules, current Resend-only source boundary, company-owned Brevo/Resend/SES/SendGrid connections, workflow event catalogue, spreadsheet-to-payslip proposal, failure/abuse cases and open decisions. This is design discovery, not implemented or tested behavior.
+- [Owner decision log](discovery/owner-decisions.md#email-communication-checkpoint--2026-11-11): DEC-033–047 and their resolved, deferred and unresolved details.
+
+## Sprint 25 Communication Delivery Plan
+
+- [Email automation gap analysis and deduplicated delivery tasks](discovery/email-automation-sprint-25-backlog.md): all existing templates/channels and new cross-module automation, four company-owned providers, 16 task refinements, 34 future delivery/QA cards, dependencies and unresolved payslip rules. All assigned to Anurag Kumar; planning only.
+
+## Supplied Audit Reconciliation — 2026-11-11
+
+- [Thirty supplied findings mapped to source and Sprint 25](discovery/audit-findings-sprint-25-reconciliation-2026-11-11.md): missing EMS/licence/import/financial/worker work, 29 existing refinements, approved-role correction and precise acceptance scope. Planning only; no runtime assurance implied.
+
+## Sprint 25 Per-Feature Test Design — 2026-11-11
+
+- [Reusable case workflow](../.agents/skills/qa-master-checklist/references/feature-case-workflow.md): task-linked decision, boundary, tenant/role, failure and rendered-user cases, followed by actual execution and the existing QA gate.
+- [Testing skills research](agent/testing-skills-research-2026-11-11.md): official Playwright/Anthropic sources, stack fit and adoption limits; no external skill installed.
+- [Sprint 25 initial case inventory](../qa-artifacts/hrms/sprint-25-test-design-2026-11-11/00_SYSTEM_UNDERSTANDING.md) and [verification](../qa-artifacts/hrms/sprint-25-test-design-2026-11-11/verification.md): 482 planned cases for 128 leaf tasks; all Not Tested, shared-sheet case links and original tracker history preserved.
+
+## Coordinated Backlog Delivery
+
+- [Team delivery procedure](process/coordinated-delivery.md): source/dependency prioritization, one task branch/PR, approved stacks, independent review, owner merge sequence and regression gates.
+- [Main-chat Goal activation prompt](agent/main-chat-delivery-goal-prompt.md): copyable owner authorization and execution scope; preparation does not start the run.
+- [Credential readiness register](agent/credential-register.md): exact key names/scopes/locations and owner actions only; secret values stay outside tracked files.

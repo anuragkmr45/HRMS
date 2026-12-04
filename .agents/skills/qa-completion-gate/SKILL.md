@@ -14,3 +14,7 @@ Read root and applicable package AGENTS.md, the ticket and approved business rul
 5. Prepare sanitized PR evidence: ticket IDs, base/head, input/output-to-test mapping, exact commands/results, unit/branch/changed-line coverage, real boundary/browser evidence, reviewer identity, gaps and rollback. Follow .github/pull_request_template.md and docs/process/developer-handoff-template.md. Mark Done only when all required gates pass; external submission still needs authorization.
 
 For documentation-only work, validate paths, rules, templates and realistic workflow scenarios and classify executable coverage N/A with a reason. Do not manufacture unit tests for prose. Do not claim exhaustive possible-input coverage, independent penetration testing, human UAT or hosted verification from this gate.
+
+## Case Inventory Reconciliation
+
+Read [per-feature workflow](../qa-master-checklist/references/feature-case-workflow.md). Compare the task's pre-implementation cases with the final source/diff decision branches, actual user controls and observed failures. Add missing cases, document N/A and approved unresolved questions, and check every required case has actual evidence at the reviewed head. Not Tested in the planning CSV means Not run, never Passed. Keep independent review and tooling gaps visible in the sheet; preserve historical results and parent/child estimate ownership.

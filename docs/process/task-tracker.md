@@ -20,6 +20,25 @@ On 2026-11-09, read-only inspection confirmed the current tab `Sprint 25 Nov07-N
 - Mark partially verified work accordingly; do not turn a plan, source review, or narrow local probe into a release or production claim. Record blockers and carryover explicitly.
 - Preserve formulas and unrelated entries, and verify saved values after a sheet update. The `.agents/skills/commit-and-track/SKILL.md` procedure applies at handoff for substantive tracked work.
 
+## Full Test Cases For Every Feature Task
+
+Standing owner instruction, 2026-11-11: this applies to all future sprints, new features, behavior updates and bug fixes. During refinement, discuss concrete normal, rejected and edge/failure scenarios alongside business rules. Record approved expected outcomes and unresolved questions; do not infer intent from a current defect. Discussion may continue with provisional cases, but a material missing oracle prevents Ready for implementation.
+
+When creating or materially updating the task row, write the complete cases in this shared workbook at the same time. Reuse its existing case-detail view or a filterable `Sprint <number> Test Cases` tab when needed; link the task to the exact case rows. Full inline cases are acceptable for a small task if readable. A case title/count, "testing planned" or a link only to repository documentation is insufficient. Preserve the current headers and case schema; do not replace the workbook.
+
+Each distinct case records:
+
+- Stable Task ID and Case ID, scenario/objective and intended test layer.
+- Actor/assigned roles, company/context, initial state, preconditions and synthetic input data.
+- Reproducible actions, including relevant UI/direct-API and retry paths.
+- Explicit expected visible result, API/error where applicable, durable DB/audit/outbox effects and forbidden effects.
+- Priority/risk, approved rule/source and any unresolved question with owner.
+- Task/test owner, execution status, actual-result/evidence field, reviewed revision/environment/date and defect link when available. New cases start `Not Tested`; never prefill execution claims.
+
+Derive applicable success, validation/boundary, tenant/role/related-ID, stale state/session/tab, duplicate/concurrent transition, dependency failure/recovery and real-user browser cases through the [per-feature workflow](../../.agents/skills/qa-master-checklist/references/feature-case-workflow.md). This is a starting design obligation, not a fixed case count or proof of all possible inputs. Refine cases against changed branches and actual controls during implementation; retain stable IDs and prior execution history, and rerun affected tests after changes. Parent rows roll up child cases without duplicate story points. Separate planned cases from actual unit/component/integration/browser evidence.
+
+Read back the saved case bodies and task links. Missing tracker access requires the exact pending full-case rows/fields in local artifacts and the handoff, not a fabricated publication. Unresolved required oracles or unavailable tests/tooling/review keep the corresponding readiness/completion gate pending. Documentation-only or non-executable tasks record a justified N/A and their actual reference/workflow checks; do not invent application unit cases.
+
 ## Keep Product Evidence Separate
 
 - Record approved business rules and unresolved owner decisions in `docs/discovery/owner-decisions.md`; record source-backed findings, priority, acceptance checks, and remediation dependencies in `docs/discovery/implementation-backlog.md`.

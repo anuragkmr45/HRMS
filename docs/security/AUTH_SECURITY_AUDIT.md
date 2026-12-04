@@ -1,5 +1,14 @@
 # Hawkaii HRMS Authentication and Authorization Security Audit
 
+## Current Source Follow-up — 2026-11-10
+
+The [36-finding authentication review and Sprint 25 plan](../discovery/authentication-remediation-2026-11-10.md) at source `87618f88` supplements this dated audit. It does not close runtime tasks. Eight distinct synthetic in-memory/Fastify behaviors were reproduced; no hosted exploit, PostgreSQL/Redis race or full browser assurance was established. [Exact evidence boundary](../../qa-artifacts/hrms/auth-review-2026-11-10/verification.md).
+
+The earlier AUTH-P0-002 containment applies to the tested signup branch only: resend's unchecked company binding still allowed foreign pending-company bootstrap in a local service probe (AUTH-RV-01). Setup after actual core termination reactivated the synthetic employee (RV-02); a previously issued reset restored a credential after Admin disabled login (RV-03); unauthenticated pending-signup retry installed its chosen password after simulated owner verification (RV-04). These are open implementation issues, not cleared by the historical T15 test. The production successor handoff remains absent (RV-05).
+
+Planning owner: Anurag Kumar, Sprint 25. New AUTH-S25-001–007 and QA-AUTH-S25-001 supplement existing TEN/BIZ tasks; no behavior is marked Done by this documentation. Approved policy refinements DEC-030–032 preserve assigned-role union and defer MFA; use the current proposal rather than treating union or absent MFA alone as an unapproved launch defect.
+
+
 ## Audit scope and evidence boundary
 
 - Audit branch: `sprint-23/auth-s23-019`

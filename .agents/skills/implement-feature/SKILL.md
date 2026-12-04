@@ -16,3 +16,7 @@ description: Plan and implement a Hawkaii HRMS product change across backend, fr
 ## Completion gate
 
 Before completion use qa-completion-gate and docs/agent/test-and-qa-completion.md: meaningful unit input/output contracts for every changed executable behavior, full changed-line and changed decision-branch coverage, actual DB/worker/browser boundary tests, independent QA and reproducible PR evidence. Missing tools/decisions/review keep the task incomplete. Preserve the user's authorization scope for submission.
+
+## Task-Linked Case Design
+
+For every sprint, discuss concrete cases and expected results while refining requirements; publish full case bodies when writing/updating the task under docs/process/task-tracker.md. Before editing, follow [per-feature case workflow](../qa-master-checklist/references/feature-case-workflow.md) and record approved input/state/role/tenant/side-effect partitions and test IDs for the task. After implementation refine the inventory against changed branches, run the meaningful unit and applicable integration/component/browser cases, reconcile actual evidence with the sprint row, then apply qa-completion-gate. Pending required cases/tooling/oracles/review prevent Done; a generated test plan does not constitute execution.

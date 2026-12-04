@@ -67,3 +67,11 @@ Evaluation record for this version: `hrms-codebase-discovery` was exercised on t
 ## 2026-11-10 Completion-Gate Amendment
 
 Added qa-completion-gate and specialists/qa-reviewer.md for the owner-requested independent QA and test-evidence rule. implement-feature, fix-bug, verify-change, hrms-product-ui, qa-master-checklist and commit-and-track now route to docs/agent/test-and-qa-completion.md. The hashes above remain explicitly the 2026-11-09 historical snapshot; they do not identify these amended files. Structural and scenario validation for this amendment is recorded in docs/plans/2026-11-10-sprint-25-remediation-planning.md. No independent evaluation or CI coverage enforcement is implied merely by this registry entry.
+
+## 2026-11-11 Per-Feature Case-Design Amendment
+
+Reviewed find-skills, official Anthropic webapp-testing and Microsoft Playwright Test Agents; source links, dated adoption signals and stack/permission limits are in docs/agent/testing-skills-research-2026-11-11.md. No remote skill or helper installed. Extended qa-master-checklist with references/feature-case-workflow.md, linked implementation/bug/completion procedures and all three AGENTS entrypoints. Initial Sprint 25 cases are source/task planning, all Not Tested. Historical hashes/evaluation outcomes above remain unchanged; structural case/skill validation does not satisfy an independent review or application execution gate.
+
+## 2026-11-11 Coordinated-Delivery Addition
+
+Added coordinate-delivery as a focused project orchestrator for explicitly activated multi-task runs. It composes existing implement-feature, fix-bug, qa-completion-gate and specialist profiles with docs/process/coordinated-delivery.md; no external framework was installed. Primary-source review of OpenAI orchestration guidance and obra/superpowers candidates is recorded in docs/agent/testing-skills-research-2026-11-11.md. Candidate popularity is not project validation. Structural checks and static dependency/merge/credential scenarios are recorded in docs/plans/2026-11-11-coordinated-delivery-workflow.md; no live agent run or independent behavioral validation occurred in this side conversation.

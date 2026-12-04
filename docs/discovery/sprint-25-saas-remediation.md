@@ -136,6 +136,7 @@ Workstream browser outcomes: identity/onboarding (Employee + HR + Admin, pending
 - Integration/failure acceptance: Try every document route with another-company document and parent IDs; transfer does not reassign old files.
 - UI/QA: apply the workstream role journey and completion gate below; link concrete tests and evidence to this ID. Tests are proposed, not executed.
 - Decision/dependency: DEC-Q03/05: historical retention/viewers after employment ends.
+- Storage refinement 2026-11-10: [R2 review M01/M02/M12](r2-document-storage-remediation-2026-11-10.md) adds every wrapper/project-list/metadata/version/audit/byte route to the company/purpose matrix. Verify both ends of links; follow DEC-011 for raw proofs and preserve original company ownership.
 
 ### TEN-S25-007 — Scope expense reads and attachment relationships
 
@@ -146,6 +147,7 @@ Workstream browser outcomes: identity/onboarding (Employee + HR + Admin, pending
 - Integration/failure acceptance: Exercise detail/list/approval/payment/attachment paths; concurrent attach and delete cannot leave a mismatched or orphan relation.
 - UI/QA: apply the workstream role journey and completion gate below; link concrete tests and evidence to this ID. Tests are proposed, not executed.
 - Decision/dependency: Preserve DEC-012 independent approver block; no implicit approver fallback.
+- Storage refinement 2026-11-10: authorize the expense target and document version before upload/linking. Coordinate the omitted expense document write set with TEN-S25-021; require restart/two-instance receipt durability, not only an in-memory 200 response. See the [R2 review](r2-document-storage-remediation-2026-11-10.md).
 
 ### TEN-S25-008 — Isolate reports and neutralize every CSV producer
 
@@ -276,6 +278,7 @@ Workstream browser outcomes: identity/onboarding (Employee + HR + Admin, pending
 - Integration/failure acceptance: Authorized isolated provider fixture: copied URL before/after expiry and permission removal; no production proof used.
 - UI/QA: apply the workstream role journey and completion gate below; link concrete tests and evidence to this ID. Tests are proposed, not executed.
 - Decision/dependency: Choose immediate revocation gateway versus bounded signed-link window; do not promise immediate revocation from expiry alone.
+- Storage refinement 2026-11-10: private R2 authenticated streaming is proposed for proofs; exclude provider URLs from metadata/logo/photo DTOs, enforce private no-store responses, and implement real streaming reads. Optional presigned delivery requires an accepted revocation window. Actual provider access/expiry testing remains pending.
 
 ### TEN-S25-021 — Recover uploads when metadata commit fails
 
@@ -286,6 +289,7 @@ Workstream browser outcomes: identity/onboarding (Employee + HR + Admin, pending
 - Integration/failure acceptance: Inject upload success/DB failure and cleanup retry/crash; reconcile objects against metadata without deleting another company files.
 - UI/QA: apply the workstream role journey and completion gate below; link concrete tests and evidence to this ID. Tests are proposed, not executed.
 - Decision/dependency: Retention/cleanup timing requires approved policy; share media state machine with deletion.
+- Storage refinement 2026-11-10: exact SQL write sets must include receipt metadata, Admin logo documents, core/attendance/leave export documents and both old/new EMS proof states. Add durable request idempotency, immutable replacement pointer swaps, uncertain-PUT reconciliation and cleanup/finalize fencing. Coordinate TEN-S25-001 transaction foundations; do not duplicate estimates. See [M03/M04/M05/M11](r2-document-storage-remediation-2026-11-10.md).
 
 ### TEN-S25-022 — Make document deletion recoverable
 
@@ -296,6 +300,7 @@ Workstream browser outcomes: identity/onboarding (Employee + HR + Admin, pending
 - Integration/failure acceptance: Object success/SQL failure, SQL success/outbox failure, restart and legacy-writer tests leave consistent recoverable state.
 - UI/QA: apply the workstream role journey and completion gate below; link concrete tests and evidence to this ID. Tests are proposed, not executed.
 - Decision/dependency: Deletion authority, hold rules and retention; shares one media implementation with previous card.
+- Storage refinement 2026-11-10: preserve linked evidence/history instead of hard-delete unlinking; distinguish missing object from provider failure, stop swallowed delete failures, and verify duplicate purge/crash/late-PUT/replace races with explicit bounded media-job handlers. No permanent purge until retention/hold authority is resolved.
 
 ### TEN-S25-023 — Deduplicate outbox delivery and recover replay
 
@@ -444,8 +449,31 @@ The shared tracker is [Hawkaii HRMS](https://docs.google.com/spreadsheets/d/1dr5
 Saved 2026-11-10: Sprint 25 rows 9–57 (epic 9, workstreams 10–19, findings 20–54, planning/QA/tooling 55–57), all owned by Anurag Kumar. SP Calculation R19:T19 reconciles 343 assigned / 57 completed discovery+planning / 286 pending; the 270 SP of finding estimates remains provisional and may share effort. Existing completed discovery rows 2–8 and unrelated tabs were preserved. See [verification evidence](../../qa-artifacts/hrms/sprint-25-planning-2026-11-10/verification.md). No remediation is marked complete.
 
 
-## Business-Rule Refinement Extension — BR-S25-001
+## R2 Storage Refinement — 2026-11-10
+
+The owner requested deeper file-storage analysis, complete Cloudinary replacement with Cloudflare R2, and Sprint 25 task refinement assigned to **Anurag Kumar**. The [source-backed review and proposed architecture](r2-document-storage-remediation-2026-11-10.md) defines 12 failure groups, affected features, design alternatives, short SQL transactions, private bytes, immutable versions, durable intents, retry/cleanup fencing, tests and resource measurements. Recommend refactoring the shared document lifecycle and persistence boundary, then adapting consumers; retain the modular monolith. No customer-object transfer/backfill is required prelaunch. This planning change implements no runtime remediation.
+
+| New ID | Owner / role | Priority | Draft SP / status | Distinct deliverable |
+| --- | --- | --- | --- | --- |
+| R2-S25-001 | Anurag Kumar / Development | P0 | 8 / Planned | Private R2 streaming adapter, real read/stat/delete, bounded provider errors/deadlines, complete active Cloudinary removal from runtime/config/DTOs/UI/contracts/runbooks. |
+| R2-S25-002 | Anurag Kumar / Development | P1 | 8 / Planned | Actual-byte type/size/hash validation, quota/concurrency/part/pixel budgets, safe processing/quarantine and explicit logo/photo/face-crop replacement. |
+| R2-S25-003 | Anurag Kumar / Development | P1 | 5 / Planned | Durable allowed/denied document-read audit and bounded company-scoped audit queries with safe failure/logging policy. |
+| QA-R2-S25-001 | Anurag Kumar / QA | P1 | 8 / Planned | Independent R2/Neon/Redis/two-instance failure and role-browser verification; measured memory/latency/resource use and recovery evidence. Reviewer identity separate from implementation author. |
+
+Existing TEN-S25-006/007/020/021/022 retain their IDs and estimates with the refinements in their cards. Link TEN-S25-001 (SQL/rollback foundation), 009/012/014 (project/helpdesk/leave evidence links), 029 (bounded exports/capacity) and BIZ-S25-007 (bootstrap/logo recovery), rather than creating duplicate feature tasks. New estimates use the live 1/2/3/5/8/13 scale; they are provisional and 29 SP additional draft scope is not an approved capacity forecast. Reconcile shared implementation/QA effort before commitment. Keep implementation dates/commits and application-QA results empty until performed. See the review's acceptance matrix and the test/QA completion contract before Done.
+
+Tracker synchronization and verification evidence are recorded in `qa-artifacts/hrms/r2-storage-review-2026-11-10/verification.md`; consult it for saved rows and actual results.
+
+## Business-Rule Refinement Notes — BR-S25-001
 
 On 2026-11-10 the owner requested additional business/product-rule review. [Business-rule register](business-rule-gaps-2026-11-10.md) refines the seven selected findings and adds 17 cards BIZ-S25-008–024, all retained in Sprint 25 under Anurag Kumar. These supplement the original 35 TEN findings; they do not replace or renumber them. New implementation estimates remain pending refinement, actual implementation dates are empty and all runtime fixes remain open. BR-S25-001 is the source review/documentation task, not an implemented feature.
 
 DEC-021–029 are current approved targets; remaining questions DEC-BQ01–13 are explicit. In particular DEC-022 refines DEC-010: valid WFH punches are normal work, while genuine conflicting evidence requires assigned-HR resolution before the payroll day finalizes. Corrections/cancellations preserve old evidence and do not authorize silent unlocking of payroll periods. Implement after foundations and unresolved policy, using the modular input/output, SQL transaction and browser cases in each card. Pending tracker refinement must not inflate completed feature points.
+
+## Email Automation Extension — 2026-11-11
+
+[Communication delivery backlog](email-automation-sprint-25-backlog.md) reconciles the approved email requirements across all modules. Sixteen existing cards receive acceptance/ownership refinements without extra SP. Rows 91–126 add 34 future delivery/QA cards (217 provisional SP), one completed planning card (8 SP) and one unestimated parent. All assigned to Anurag Kumar. Sprint total 845 SP = 78 completed discovery/planning + 767 pending; not demonstrated one-person capacity. Shared TEN/AUTH/BIZ/R2 foundations are counted once. Payroll spreadsheet details remain explicitly deferred and related implementation is Needs decision. No product fix or passing runtime QA follows from tracker updates.
+
+## Supplied Audit Extension — 2026-11-11
+
+[Finding reconciliation](audit-findings-sprint-25-reconciliation-2026-11-11.md) adds 14 future Development/QA cards (87 provisional SP) and one completed planning row (8 SP), all Anurag Kumar, in tracker rows 127–141. It refines 29 existing cards without additive estimates and raises five boundary priorities. Current sprint snapshot: 940 assigned = 86 completed discovery/planning + 854 pending; no capacity or release promise. The original 35 canonical mappings remain stable and the 30 report items do not each become a duplicate ticket.
