@@ -12,6 +12,9 @@ Hawkaii HRMS is a multi-role workforce application being prepared as a SaaS prod
 
 ## Read Before Acting
 
+- For Sprint 25 QA integration, consult [the dated phase assessment](docs/qa/sprint-25-qa-integration-2026-11-17.md) and reverify its historical SHAs, PR states and migration ledger. It is a planning snapshot; current source and fresh verification control readiness.
+- The [2026-12-04 consolidation record](docs/plans/2026-12-04-repository-consolidation.md) explains preserved work and recovery references. Archived plans and case snapshots do not establish current implementation or passing QA.
+
 - For business-rule changes, read `docs/discovery/business-rule-gaps-2026-11-10.md` and the current `owner-decisions.md` checkpoint. Use approved decisions as test oracles; keep unresolved details explicit. DEC-022 allows normal WFH with valid work and requires HR review only for genuine conflicts. Documentation/refinement does not close runtime remediation.
 
 - Read the root `README.md` and the nearest nested `AGENTS.md` for files in scope.

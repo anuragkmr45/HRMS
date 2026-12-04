@@ -6,6 +6,10 @@ This directory is the main documentation entry point for the Hawkaii HRMS monore
 
 ## Start Here
 
+- [Repository consolidation and recovery](plans/2026-12-04-repository-consolidation.md) records the 2026-12-04 checkout cleanup, preserved branches and verification limits.
+- [Sprint 25 QA integration assessment](qa/sprint-25-qa-integration-2026-11-17.md) records the original phase order; reverify its dated source and CI claims before acting.
+- [Consolidated evidence index](../qa-artifacts/hrms/consolidation-2026-12-04/README.md) distinguishes current reviewed runtime from preserved historical work.
+
 New developers should start with the KT pack:
 
 - `knowledge-transfer/README.md` - reading order and onboarding path.

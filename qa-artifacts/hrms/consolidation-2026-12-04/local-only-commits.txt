@@ -1,0 +1,40 @@
+72ec8d3f3e9bf692f6b21547b8ca7237801aeb17 2026-12-04 chore(recovery): preserve unfinished asset lock correction
+a8a5ae1bc47eeb521b15e0f61dcc107109d2a1f7 2026-12-04 chore(recovery): preserve primary checkout plans and QA evidence
+2d2c1d75c0f64df563a6bb7537d8652f032b1f49 2026-11-18 fix(holidays): close tenant and migration QA blockers
+9f9348d09b96213af0713604bb6711c3430b8b3e 2026-11-18 Revert "fix(qa): classify semantic seed scripts before external coverage"
+1062dbc797b2fdc12b961c3e5f20eae8ae3845ad 2026-11-18 Revert "fix(qa): validate executable support scripts semantically"
+40e96748db6fe6cb9ba9e24f5bae5dd445505209 2026-11-18 fix(holidays): name optional holiday control
+a201e58a7074840dbf1f0144ea24dbc7aa6e9ea3 2026-11-18 fix(qa): validate executable support scripts semantically
+6ef50bfa2356f3137caf47e00fa9881720c1d58a 2026-11-14 fix(qa): classify semantic seed scripts before external coverage
+45221f8edb77e48f1f54b99354a884b36b63af3d 2026-11-18 fix(qa): reconcile inherited verification prerequisites
+1bb9ea04023c7a9e5f66972e8f4a201bc377d3ce 2026-11-18 fix(holidays): describe admin edit dialog
+e548363cf022aa6ce23c7e0da78561f2d26beb43 2026-11-18 docs(qa): scope agent references to Holiday candidate
+a18b4f2e50141d72c1688d9d27a8e63085fe654c 2026-11-18 fix(attendance): complete worker prerequisite interfaces
+4ace3f78a9748d9f22ddf58f5274d7f18162a301 2026-10-14 feat(infra): support Upstash Redis hosting
+4b2cd33d2bd66f60cb34d2c16f6ab49afa0bd770 2026-11-18 chore(qa): normalize prerequisite artifact whitespace
+41fd452c187e71afc7c7c6e7baf5ed510dea247c 2026-11-18 fix(qa): validate identical-tree promotion coverage
+e1117704cb61cde6111af180cdd12a11b4ea9f2d 2026-11-14 Merge pull request #130 from Hexmon/codex/holiday-scoped-runtime
+6764cd11fc560867a677dbf6580a75e3246eac42 2026-11-14 Merge pull request #129 from Hexmon/sprint-25/qa-s25-004-coverage-classification
+e748abbcafb26f72e2ac13c7d52d2b422f75ffad 2026-11-13 Merge pull request #117 from Hexmon/sprint-25/qa-s25-003
+f2b57b42034851f204c283f60e3447054a88aefc 2026-11-12 Merge pull request #116 from Hexmon/sprint-25/agt-s25-001
+adfce590e1bb46211ed784c766d4b69f0322e10c 2026-10-24 Merge pull request #115 from Hexmon/sprint-23/cfw-s23-001
+6e0382eb0be890e86b91353456f80fd1dfdfe17f 2026-11-18 fix(qa): validate identical-tree promotion coverage
+5fe1c15e5f7342e6bc16db4bc263f15266e14162 2026-11-14 Merge pull request #129 from Hexmon/sprint-25/qa-s25-004-coverage-classification
+cecb42e8116fab3150b6ec33b3d0f2a49bfc0fbb 2026-11-13 Merge pull request #117 from Hexmon/sprint-25/qa-s25-003
+b7ee3c0b0e91e0f516f190a1c3d750a95b8c2575 2026-11-12 Merge pull request #116 from Hexmon/sprint-25/agt-s25-001
+eba8607030c5395f58f96d830401db828ed57189 2026-11-18 fix(holidays): isolate QA tenant runtime dependencies
+42814c3fde5d3807c3fd8a6fedae1f8fbab52218 2026-11-14 Merge pull request #130 from Hexmon/codex/holiday-scoped-runtime
+9c9cf3c3e45163b52ff2e01e8e44fbd29227f784 2026-11-15 Merge remote-tracking branch 'origin/release-01' into sprint-25/ten-s25-016-holiday-qa
+1efcbb04e4a8aeb43a44a391f8d8d3948e7cab7f 2026-11-13 test(holidays): cover inactive actor and company
+7709a6115ad5bc70446d79fb2152ececdce25cb4 2026-11-13 docs(holidays): record QA tracker and browser plan
+2e3ca6d85de46d1e9367d5989a98171b6bfb01e3 2026-11-13 test(holidays): add real-user QA journey
+ad2e557bfda67f09c9918564ed12984d01ba7648 2026-11-13 feat(holidays): complete safe edit and calendar journeys
+87618f88f464847d049c9e2cf97968238cae1b66 2026-11-10 docs(saas): document business-rule gaps and approved policies
+324eefdcd3118da00f284b7126695158b0d9692f 2026-11-10 docs(saas): plan Sprint 25 remediation and QA completion gates
+927566817cd34382a68fc4a761a7a458491f4288 2026-11-09 docs(saas): review session and media failure boundaries
+bc6255b28e410adfc00b143d8f5e12c399114ac8 2026-11-09 docs(saas): record Sprint 25 tracker reconciliation
+06326dd6c317d608c94245f101bfcad5b9da3de9 2026-11-09 docs(saas): map backend tenancy risks and remediation slices
+0f953f607b549e91f03407dced8f76cfb5ca13c9 2026-11-09 docs(architecture): preserve current schema ERD artifacts
+7f21d8334916d95324aa40d865de49533b5b80d1 2026-11-09 docs(architecture): preserve authentication target diagram
+df700df5a77b05b20d0e4fe995868f9e973072d0 2026-11-09 chore(db): preserve unreviewed outbox identity migration
+9f42775fa736aee8f002e09234f341e264b35ffa 2026-11-09 chore(test): preserve pre-existing local test defaults
