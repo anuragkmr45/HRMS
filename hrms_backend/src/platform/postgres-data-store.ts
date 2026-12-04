@@ -708,6 +708,10 @@ class PostgresPersistence {
       await client.query(
         "SELECT pg_advisory_xact_lock(hashtext(current_database()), hashtext('hrms_asset_command'))",
       );
+      // Core/auth/full-snapshot writers take this company lock before any user
+      // rows. Join that order before locking the actor and then an assignee;
+      // otherwise a snapshot holding the assignee can wait back on the actor.
+      await this.lockMasterAssignments(client, [input.companyId]);
       // The migration fence checks a transaction-local marker. No pooled
       // connection can carry this authority into a later request.
       await client.query("SELECT set_config('hrms.asset_writer_v2', 'on', true)");
@@ -4107,9 +4111,9 @@ class PostgresPersistence {
       new Set(this.store.companyProfiles.map((company) => company.id)),
       true,
     );
-    // Keep authority writers on one lock order: user -> role definitions ->
-    // user-role assignments. Asset commands use the same order, avoiding a
-    // user/role deadlock with the full persistence fallback.
+    // Authority writers coordinate on company master-assignment locks before
+    // user -> role definitions -> user-role assignments. Asset commands join
+    // that coordination before actor/assignee locks, independent of user order.
     await this.lockMasterAssignments(
       client,
       this.store.userSessionPreferences.flatMap((preference) => preference.company_id ? [preference.company_id] : []),

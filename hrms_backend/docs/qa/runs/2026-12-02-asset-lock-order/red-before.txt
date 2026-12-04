@@ -1,0 +1,33 @@
+
+ RUN  v4.1.6 /home/hexmon/Desktop/HRMS-asset-reconcile-s25-001/hrms_backend
+
+ ❯ |integration| src/modules/assets/__tests__/asset-transaction.integration.test.ts (29 tests | 1 failed | 28 skipped) 4558ms
+     × serializes an assignment behind a full flush that already locked its assignee 4556ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |integration| src/modules/assets/__tests__/asset-transaction.integration.test.ts > asset transaction boundary > serializes an assignment behind a full flush that already locked its assignee
+AssertionError: {"code":"INTERNAL_SERVER_ERROR","message":"Internal server error","request_id":"74b7d92a-7899-470d-92e2-935051c65923"}: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ src/modules/assets/__tests__/asset-transaction.integration.test.ts:538:99
+    536|     expect(flushResult, "The full snapshot must not become a deadlock …
+    537|     expect(commandResult, "The assignment must complete without a reje…
+    538|     if (commandResult?.ok) expect(commandResult.response.statusCode, c…
+       |                                                                                                   ^
+    539|   });
+    540|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 skipped (29)
+   Start at  14:54:12
+   Duration  9.79s (transform 2.02s, setup 56ms, import 2.93s, tests 4.56s, environment 0ms)
+

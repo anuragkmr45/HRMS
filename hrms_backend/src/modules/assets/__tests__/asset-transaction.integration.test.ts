@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import { authHeader, loginAs } from "#testing";
 import { seedIds } from "../../../platform/data-store.js";
-import { Roles } from "#shared";
+import { AssetStatuses, Roles } from "#shared";
 import { buildRealApp } from "../../../__tests__/real-infra.js";
 import { assertDisposableResetTarget } from "../../../platform/postgres-data-store.js";
 
@@ -329,75 +329,279 @@ describe("asset transaction boundary", () => {
     const persistence = first.store.persistence;
     if (!persistence) throw new Error("Expected PostgreSQL persistence");
     const originalConnect = pool.connect.bind(pool);
+    const observer = await originalConnect();
     let connectionNumber = 0;
+    let fullFlushBackendPid: number | undefined;
     let assetBackendPid: number | undefined;
-    let fullFlushAtRole!: () => void;
+    let fullFlushAtRole = false;
+    let assetAtAssignmentLock = false;
     let continueFullFlush!: () => void;
-    let assetAtUser!: () => void;
-    const fullFlushAtRolePromise = new Promise<void>((resolve) => { fullFlushAtRole = resolve; });
     const continueFullFlushPromise = new Promise<void>((resolve) => { continueFullFlush = resolve; });
-    const assetAtUserPromise = new Promise<void>((resolve) => { assetAtUser = resolve; });
     const spy = vi.spyOn(pool, "connect").mockImplementation((async () => {
       const client = await originalConnect();
-      connectionNumber += 1;
-      const connection = connectionNumber;
-      if (connection === 2) {
-        const pid = await client.query<{ pid: number }>("SELECT pg_backend_pid() AS pid");
-        assetBackendPid = pid.rows[0]?.pid;
-      }
+      const connection = ++connectionNumber;
+      const originalQueryMethod = client.query;
       const originalQuery = client.query.bind(client);
+      const originalRelease = client.release;
+      const pid = await client.query<{ pid: number }>("SELECT pg_backend_pid() AS pid");
+      if (connection === 1) fullFlushBackendPid = pid.rows[0]?.pid;
+      else if (connection === 2) assetBackendPid = pid.rows[0]?.pid;
       client.query = (async (sql: unknown, ...args: unknown[]) => {
+        if (sql === "BEGIN") {
+          const result = await originalQuery(sql);
+          await originalQuery("SET LOCAL statement_timeout = '8s'");
+          return result;
+        }
         if (connection === 1 && typeof sql === "string" && sql.includes("INSERT INTO core.roles")) {
-          fullFlushAtRole();
+          fullFlushAtRole = true;
           await continueFullFlushPromise;
         }
-        if (connection === 2 && typeof sql === "string" && sql.includes("FROM core.users u")) {
-          assetAtUser();
+        if (connection === 2 && typeof sql === "string" && sql.includes("pg_advisory_xact_lock(hashtext($1::text))")) {
+          assetAtAssignmentLock = true;
         }
         return (originalQuery as (...items: unknown[]) => Promise<unknown>)(sql, ...args);
       }) as typeof client.query;
+      client.release = (...args: Parameters<typeof client.release>) => {
+        client.query = originalQueryMethod;
+        client.release = originalRelease;
+        originalRelease.apply(client, args);
+      };
       return client;
     }) as typeof pool.connect);
 
-    const fullFlush = persistence.flush();
-    await fullFlushAtRolePromise;
-    const command = first.inject({
-      method: "POST",
-      url: "/api/v1/assets/",
-      headers: { ...authHeader(manager.token), "Idempotency-Key": randomUUID() },
-      payload: { asset_code: "FULL-LOCK-ORDER-S25", asset_type: "Laptop", name: "Full flush lock order" },
-    });
-    await assetAtUserPromise;
-    const observer = await originalConnect();
+    const fullFlushOutcome = persistence.flush().then(
+      () => ({ ok: true as const }),
+      (error: unknown) => ({ ok: false as const, error }),
+    );
+    let commandOutcome: Promise<
+      { ok: true; response: { statusCode: number; body: string } } | { ok: false; error: unknown }
+    > | undefined;
     let waitAssertionError: unknown;
     try {
+      await vi.waitFor(() => expect(fullFlushAtRole).toBe(true), { timeout: 2_000, interval: 25 });
+      commandOutcome = Promise.resolve(first.inject({
+        method: "POST",
+        url: "/api/v1/assets/",
+        headers: { ...authHeader(manager.token), "Idempotency-Key": randomUUID() },
+        payload: { asset_code: "FULL-LOCK-ORDER-S25", asset_type: "Laptop", name: "Full flush lock order" },
+      })).then(
+        (response) => ({ ok: true as const, response }),
+        (error: unknown) => ({ ok: false as const, error }),
+      );
       await vi.waitFor(async () => {
-        const activity = await observer.query<{ wait_event_type: string | null; query: string }>(
-          "SELECT wait_event_type, query FROM pg_stat_activity WHERE pid = $1",
+        expect(assetAtAssignmentLock).toBe(true);
+        const activity = await observer.query<{ wait_event_type: string | null; blockers: number[] }>(
+          "SELECT wait_event_type, pg_blocking_pids(pid) AS blockers FROM pg_stat_activity WHERE pid = $1",
           [assetBackendPid],
         );
         expect(activity.rows[0]?.wait_event_type).toBe("Lock");
-        expect(activity.rows[0]?.query).toContain("FROM core.users u");
+        expect(activity.rows[0]?.blockers).toContain(fullFlushBackendPid);
       }, { timeout: 2_000, interval: 25 });
     } catch (error) {
       waitAssertionError = error;
     } finally {
-      observer.release();
       continueFullFlush();
-    }
-    try {
-      await expect(fullFlush).resolves.toBeUndefined();
-      const result = await command;
-      expect(result.statusCode, result.body).toBe(200);
-      if (waitAssertionError) throw waitAssertionError;
-    } finally {
+      await Promise.allSettled([fullFlushOutcome, ...(commandOutcome ? [commandOutcome] : [])]);
       spy.mockRestore();
+      observer.release();
     }
+    expect(await fullFlushOutcome).toEqual({ ok: true });
+    const result = await commandOutcome;
+    expect(result).toMatchObject({ ok: true });
+    if (result?.ok) expect(result.response.statusCode, result.response.body).toBe(200);
+    if (waitAssertionError) throw waitAssertionError;
 
     const durable = await pool.query<{ count: string }>(
       "SELECT count(*)::text AS count FROM assets.assets WHERE asset_code = 'FULL-LOCK-ORDER-S25'",
     );
     expect(durable.rows[0]?.count).toBe("1");
+  });
+
+  it.each(["full", "scoped core", "auth"] as const)("serializes an assignment behind a %s flush that already locked its assignee", async (flushKind) => {
+    const manager = await loginAs(first, "AST");
+    const created = await first.inject({
+      method: "POST",
+      url: "/api/v1/assets/",
+      headers: { ...authHeader(manager.token), "Idempotency-Key": randomUUID() },
+      payload: { asset_code: "ASSIGNEE-LOCK-ORDER-S25", asset_type: "Laptop", name: "Assignee lock order" },
+    });
+    expect(created.statusCode, created.body).toBe(200);
+    const asset = created.json() as { id: string; version: number };
+    const pool = first.store.pgPool!;
+    const persistence = first.store.persistence;
+    if (!persistence?.flushDomain || !persistence.flushAuth) throw new Error("Expected PostgreSQL domain/auth persistence");
+    const originalUsers = [...first.store.users];
+    const assignee = originalUsers.find((user) => user.id === seedIds.employee1)!;
+    const actor = originalUsers.find((user) => user.id === seedIds.assetManager)!;
+    expect(assignee).toBeDefined();
+    expect(actor).toBeDefined();
+    // A full snapshot can legitimately enumerate the assignee before the actor.
+    // Preserve the same records; only choose the adverse row-lock acquisition order.
+    first.store.users.splice(0, first.store.users.length, assignee, actor,
+      ...originalUsers.filter((user) => user !== assignee && user !== actor));
+    const originalConnect = pool.connect.bind(pool);
+    const observer = await originalConnect();
+    const key = randomUUID();
+    let connectionNumber = 0;
+    let fullFlushBackendPid: number | undefined;
+    let assetBackendPid: number | undefined;
+    let fullFlushPaused = false;
+    let releaseFullFlush!: () => void;
+    const resumeFullFlush = new Promise<void>((resolve) => { releaseFullFlush = resolve; });
+    const spy = vi.spyOn(pool, "connect").mockImplementation((async () => {
+      const client = await originalConnect();
+      const connection = ++connectionNumber;
+      const originalQueryMethod = client.query;
+      const originalQuery = client.query.bind(client);
+      const originalRelease = client.release;
+      const pid = await client.query<{ pid: number }>("SELECT pg_backend_pid() AS pid");
+      if (connection === 1) fullFlushBackendPid = pid.rows[0]?.pid;
+      client.query = (async (sql: unknown, ...args: unknown[]) => {
+        if (typeof sql === "string" && sql === "BEGIN") {
+          const result = await originalQuery(sql);
+          await originalQuery("SET LOCAL statement_timeout = '8s'");
+          return result;
+        }
+        if (connection === 1 && typeof sql === "string" && sql.includes("INSERT INTO core.users") &&
+          Array.isArray(args[0]) && args[0][0] === actor.id) {
+          // The previous assignee upsert has completed and holds its tuple lock.
+          fullFlushPaused = true;
+          await resumeFullFlush;
+        }
+        if (connection !== 1 && typeof sql === "string" && sql.includes("hrms_asset_command")) {
+          assetBackendPid = pid.rows[0]?.pid;
+        }
+        return (originalQuery as (...items: unknown[]) => Promise<unknown>)(sql, ...args);
+      }) as typeof client.query;
+      client.release = (...args: Parameters<typeof client.release>) => {
+        client.query = originalQueryMethod;
+        client.release = originalRelease;
+        originalRelease.apply(client, args);
+      };
+      return client;
+    }) as typeof pool.connect);
+
+    // Attach rejection handlers immediately: either transaction can be selected
+    // as PostgreSQL's deadlock victim in the unfixed implementation.
+    const fullFlushOutcome = (flushKind === "full"
+      ? persistence.flush()
+      : flushKind === "auth"
+        ? persistence.flushAuth({ userIds: [assignee.id, actor.id] })
+        : persistence.flushDomain("core", { userIds: [assignee.id, actor.id] })).then(
+      () => ({ ok: true as const }),
+      (error: unknown) => ({ ok: false as const, error }),
+    );
+    let commandOutcome: Promise<
+      { ok: true; response: { statusCode: number; body: string } } | { ok: false; error: unknown }
+    > | undefined;
+    let observationError: unknown;
+    try {
+      await vi.waitFor(() => expect(fullFlushPaused).toBe(true), { timeout: 2_000, interval: 25 });
+      commandOutcome = Promise.resolve(first.inject({
+        method: "POST",
+        url: `/api/v1/assets/${asset.id}/assign`,
+        headers: { ...authHeader(manager.token), "Idempotency-Key": key },
+        payload: { assigned_to_user_id: assignee.id, expected_version: asset.version },
+      })).then(
+        (response) => ({ ok: true as const, response }),
+        (error: unknown) => ({ ok: false as const, error }),
+      );
+      await vi.waitFor(async () => {
+        expect(assetBackendPid).toBeDefined();
+        const activity = await observer.query<{ wait_event_type: string | null; blockers: number[] }>(
+          "SELECT wait_event_type, pg_blocking_pids(pid) AS blockers FROM pg_stat_activity WHERE pid = $1",
+          [assetBackendPid],
+        );
+        expect(activity.rows[0]?.wait_event_type).toBe("Lock");
+        expect(activity.rows[0]?.blockers).toContain(fullFlushBackendPid);
+      }, { timeout: 2_000, interval: 25 });
+    } catch (error) {
+      observationError = error;
+    } finally {
+      // Always release the JavaScript barrier before awaiting the bounded SQL
+      // operations, including when lock observation or a precondition fails.
+      releaseFullFlush();
+      await Promise.allSettled([fullFlushOutcome, ...(commandOutcome ? [commandOutcome] : [])]);
+      spy.mockRestore();
+      first.store.users.splice(0, first.store.users.length, ...originalUsers);
+      observer.release();
+    }
+
+    const flushResult = await fullFlushOutcome;
+    const commandResult = await commandOutcome;
+    const committed = commandResult?.ok && commandResult.response.statusCode === 200;
+    const durable = await pool.query<{
+      status: string; current_assigned_user_id: string | null; version: number;
+      assignments: number; events: number; results: number; outbox: number;
+    }>(
+      `SELECT a.status, a.current_assigned_user_id, a.version,
+         (SELECT count(*)::int FROM assets.asset_assignments WHERE asset_id = a.id) AS assignments,
+         (SELECT count(*)::int FROM assets.asset_state_events WHERE asset_id = a.id AND event_type = 'asset.assigned') AS events,
+         (SELECT count(*)::int FROM assets.asset_command_results WHERE idempotency_key = $2) AS results,
+         (SELECT count(*)::int FROM platform.outbox_events WHERE aggregate_id = a.id) AS outbox
+       FROM assets.assets a WHERE a.id = $1`,
+      [asset.id, key],
+    );
+    // Assignment currently emits a state event, not a business outbox event.
+    // A failed command must leave no version/custody/event/result ghost writes.
+    expect(durable.rows).toEqual([{
+      status: committed ? AssetStatuses.Assigned : AssetStatuses.InStock,
+      current_assigned_user_id: committed ? assignee.id : null,
+      version: asset.version + (committed ? 1 : 0),
+      assignments: committed ? 1 : 0,
+      events: committed ? 1 : 0,
+      results: committed ? 1 : 0,
+      outbox: 0,
+    }]);
+    if (observationError) throw observationError;
+    expect(flushResult, "The full snapshot must not become a deadlock victim").toEqual({ ok: true });
+    expect(commandResult, "The assignment must complete without a rejected transaction").toMatchObject({ ok: true });
+    if (commandResult?.ok) expect(commandResult.response.statusCode, commandResult.response.body).toBe(200);
+  });
+
+  it("returns a retryable conflict when company assignment coordination is busy and commits once after retry", async () => {
+    const manager = await loginAs(first, "AST");
+    const companyId = first.store.userSessionPreferences.find((preference) => preference.user_id === seedIds.assetManager)?.company_id;
+    expect(companyId).toBeDefined();
+    const pool = first.store.pgPool!;
+    const blocker = await pool.connect();
+    const key = randomUUID();
+    const command = {
+      method: "POST" as const,
+      url: "/api/v1/assets/",
+      headers: { ...authHeader(manager.token), "Idempotency-Key": key },
+      payload: { asset_code: "MASTER-BUSY-S25", asset_type: "Laptop", name: "Retry coordinated command" },
+    };
+    try {
+      await blocker.query("BEGIN");
+      await blocker.query("SELECT pg_advisory_xact_lock(hashtext($1::text))", [`core:master-assignment:${companyId}`]);
+      const busy = await first.inject(command);
+      expect(busy.statusCode, busy.body).toBe(409);
+      expect(busy.json().message).toMatch(/busy; retry with the same Idempotency-Key/u);
+      const rolledBack = await pool.query<{ assets: number; results: number; events: number }>(
+        `SELECT
+           (SELECT count(*)::int FROM assets.assets WHERE asset_code = $1) AS assets,
+           (SELECT count(*)::int FROM assets.asset_command_results WHERE idempotency_key = $2) AS results,
+           (SELECT count(*)::int FROM assets.asset_state_events WHERE payload->>'asset_code' = $1) AS events`,
+        [command.payload.asset_code, key],
+      );
+      expect(rolledBack.rows).toEqual([{ assets: 0, results: 0, events: 0 }]);
+    } finally {
+      await blocker.query("ROLLBACK");
+      blocker.release();
+    }
+    const retried = await first.inject(command);
+    expect(retried.statusCode, retried.body).toBe(200);
+    const replay = await first.inject(command);
+    expect(replay.statusCode, replay.body).toBe(200);
+    expect(replay.json()).toEqual(retried.json());
+    const durable = await pool.query<{ assets: number; results: number }>(
+      `SELECT
+         (SELECT count(*)::int FROM assets.assets WHERE asset_code = $1) AS assets,
+         (SELECT count(*)::int FROM assets.asset_command_results WHERE idempotency_key = $2) AS results`,
+      [command.payload.asset_code, key],
+    );
+    expect(durable.rows).toEqual([{ assets: 1, results: 1 }]);
   });
 
   it("allows only one same-version assignment across two API instances", async () => {
