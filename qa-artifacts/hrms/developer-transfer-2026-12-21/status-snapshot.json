@@ -1,0 +1,1564 @@
+{
+  "as_of": "2026-12-21 Asia/Kolkata",
+  "source": "live GitHub queries and original native workbook export",
+  "task_tab": "Sprint 25 Nov07-Nov13",
+  "task_gid": "1812876151",
+  "case_gid": "90130750",
+  "status_counts": {
+    "Completed": 11,
+    "Planned": 71,
+    "In Progress": 10,
+    "Needs decision": 48
+  },
+  "story_points_by_status": {
+    "Completed": 86.0,
+    "Planned": 423.0,
+    "In Progress": 79.0,
+    "Needs decision": 352.0
+  },
+  "remote_refs": [
+    "72ec8d3f3e9bf692f6b21547b8ca7237801aeb17\trefs/heads/codex/preserve-asset-2026-12-04",
+    "a8a5ae1bc47eeb521b15e0f61dcc107109d2a1f7\trefs/heads/codex/preserve-primary-2026-12-04",
+    "56492a5a24f92bf93e6224090e565bc2d1ef56a1\trefs/heads/main",
+    "2f5651f3c5ea8164ef98e6047d09d49aff3402a4\trefs/heads/qa",
+    "44bd1d31d3cecd0f058d2aee4bb39d5ed5338efb\trefs/heads/release-01"
+  ],
+  "prs": [
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/ten-s25-001",
+      "headRefOid": "b4a23514838ddd222ae3b2578b49bc91ba7a4d58",
+      "isDraft": false,
+      "mergeCommit": null,
+      "mergeable": "CONFLICTING",
+      "mergedAt": null,
+      "number": 118,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-14T20:16:10Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43636560191/job/132574530502",
+          "name": "Repository verification",
+          "startedAt": "2026-11-14T20:15:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-14T20:37:19Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43636560226/job/132574529987",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-14T20:15:56Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-14T20:28:44Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43636560191/job/132574530783",
+          "name": "Backend checks",
+          "startedAt": "2026-11-14T20:15:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-14T20:16:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43636560191/job/132574530545",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-14T20:15:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-14T20:29:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43636560191/job/132574530343",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-14T20:15:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-14T20:29:47Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43636560191/job/132578317641",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-14T20:29:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-14T20:17:01Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/CzYjcMWYJpGaibLdb7nZP2XFchRR"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-14T20:17:02Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-14T20:17:02Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(assets): make commands atomic and recovery assignment-safe",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/118"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/disc-s25-001",
+      "headRefOid": "1562e24c8bb9d49ffdff9c84bdabdf4f93707b20",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "CONFLICTING",
+      "mergedAt": null,
+      "number": 119,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:13:13Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43125377632/job/130875981500",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-12T00:10:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:11:27Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43125377702/job/130876102369",
+          "name": "Repository verification",
+          "startedAt": "2026-11-12T00:11:09Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:29:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43125377702/job/130876102565",
+          "name": "Backend checks",
+          "startedAt": "2026-11-12T00:11:08Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:12:17Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43125377702/job/130876102481",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-12T00:11:09Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:11:47Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43125377702/job/130876102033",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-12T00:11:08Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:29:26Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43125377702/job/130883692822",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-12T00:29:26Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-12T00:12:37Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/CVByMf5EebSSuC7r7FqLj2RQ8bSP"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:12:38Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-12T00:12:38Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "docs(discovery): map Sprint 25 backend inventory source evidence",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/119"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/ten-s25-008",
+      "headRefOid": "77ce26184af4d3cff8568fe153825ea70cc71e1f",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "CONFLICTING",
+      "mergedAt": null,
+      "number": 121,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:05:15Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43151996427/job/130963097071",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-12T04:01:12Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:01:42Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43151996428/job/130963191750",
+          "name": "Repository verification",
+          "startedAt": "2026-11-12T04:01:28Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:15:08Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43151996428/job/130963191457",
+          "name": "Backend checks",
+          "startedAt": "2026-11-12T04:01:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:02:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43151996428/job/130963191732",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-12T04:01:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:01:58Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43151996428/job/130963191832",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-12T04:01:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:15:08Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43151996428/job/130968139089",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-12T04:15:08Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-12T04:02:13Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/544aesUdMRd1cQikA8cZyxnLUKgT"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:02:14Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-12T04:02:14Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(reports): enforce tenant reads and fail closed on unsafe exports",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/121"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/ten-s25-016-holiday",
+      "headRefOid": "f76930d9a1149b30b599d0f473938cf7e819c7fb",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "CONFLICTING",
+      "mergedAt": null,
+      "number": 122,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:38:54Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43128377386/job/130886121575",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-12T00:35:24Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:35:37Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43128377310/job/130886121727",
+          "name": "Repository verification",
+          "startedAt": "2026-11-12T00:35:24Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:55:13Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43128377310/job/130886122013",
+          "name": "Backend checks",
+          "startedAt": "2026-11-12T00:35:24Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:36:24Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43128377310/job/130886122075",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-12T00:35:24Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:35:53Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43128377310/job/130886122020",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-12T00:35:23Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:55:14Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43128377310/job/130894186995",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-12T00:55:14Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-12T00:36:29Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/HeMkxcpUXpirGUtLXncVSSdoFZ6T"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T00:36:29Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-12T00:36:29Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(holidays): fence tenant UUID edits and company uniqueness",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/122"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/ten-s25-007-expense-auth",
+      "headRefOid": "8fdaa182c167e6d03d5f9be89d976701b3b3ecfe",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "CONFLICTING",
+      "mergedAt": null,
+      "number": 123,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T22:54:38Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43324165368/job/131552273381",
+          "name": "Repository verification",
+          "startedAt": "2026-11-12T22:54:25Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T23:14:28Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43324165368/job/131552273056",
+          "name": "Backend checks",
+          "startedAt": "2026-11-12T22:54:26Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T22:56:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43324165368/job/131552272608",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-12T22:54:26Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T22:57:27Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43324165368/job/131552273106",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-12T22:54:25Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T23:14:28Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43324165368/job/131562381381",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-12T23:14:29Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-12T22:55:26Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/9syhuza1ADHA6TxvibMdE99kkMXW"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T22:55:27Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-12T22:55:27Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(expenses): enforce original-company historical authority",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/123"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/ten-s25-007-expense-cutover",
+      "headRefOid": "f69c403c9a98cb478a284509c4301d4ec52ffc83",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "CONFLICTING",
+      "mergedAt": null,
+      "number": 124,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:18:30Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43153491228/job/130967942786",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-12T04:14:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:15:10Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43153491320/job/130968049929",
+          "name": "Repository verification",
+          "startedAt": "2026-11-12T04:14:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:27:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43153491320/job/130968049496",
+          "name": "Backend checks",
+          "startedAt": "2026-11-12T04:14:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:16:19Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43153491320/job/130968049775",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-12T04:14:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:15:22Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43153491320/job/130968049766",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-12T04:14:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:27:30Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43153491320/job/130972523608",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-12T04:27:30Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-12T04:15:27Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/GqUtAAnuGEK9aMC728fMUckC6BqV"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:15:28Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-12T04:15:28Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(expenses): enforce tenant-owned historical workflows",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/124"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/r2-s25-001",
+      "headRefOid": "4e2bf2cf2bd58f10c16aec98befbfbbdba922b85",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "CONFLICTING",
+      "mergedAt": null,
+      "number": 125,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T12:00:37Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43213363536/job/131166316409",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-12T11:55:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T11:56:11Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43213363481/job/131166317289",
+          "name": "Repository verification",
+          "startedAt": "2026-11-12T11:55:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T12:17:12Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43213363481/job/131166317294",
+          "name": "Backend checks",
+          "startedAt": "2026-11-12T11:55:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T11:57:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43213363481/job/131166317516",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-12T11:55:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T12:01:06Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43213363481/job/131166316877",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-12T11:55:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T12:17:12Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43213363481/job/131176998086",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-12T12:17:12Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-12T11:57:07Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/AQH3SqgqTZg8zej86phQE8seBd9q"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T11:57:08Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-12T11:57:08Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "feat(storage): migrate private documents to Cloudflare R2",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/125"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/del-s25-002",
+      "headRefOid": "b81cff3b0576959ef3d7b875ddc7317333d1ff90",
+      "isDraft": false,
+      "mergeCommit": null,
+      "mergeable": "MERGEABLE",
+      "mergedAt": null,
+      "number": 126,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:06:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43152483329/job/130964796552",
+          "name": "Repository verification",
+          "startedAt": "2026-11-12T04:05:49Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:18:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43152483329/job/130964796791",
+          "name": "Backend checks",
+          "startedAt": "2026-11-12T04:05:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:07:12Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43152483329/job/130964796855",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-12T04:05:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:18:07Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43152483329/job/130969228790",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-12T04:18:07Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-12T04:06:28Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/7J9Ak1NoDMrtJhHFGvbFxUSt5TZz"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T04:06:29Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-12T04:06:29Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "docs(delivery): record Sprint 25 release ledger",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/126"
+    },
+    {
+      "baseRefName": "sprint-25/r2-s25-001",
+      "headRefName": "sprint-25/ten-s25-021-media-lifecycle",
+      "headRefOid": "2e52410f1a60b866df356ddcc7e5f7ebae997ffd",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "MERGEABLE",
+      "mergedAt": null,
+      "number": 127,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T21:20:49Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43308548736/job/131498166663",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-12T21:16:07Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-12T21:17:07Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/FFtosP4j1bHDVBbXsVm1cT1PFtn5"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-12T21:17:08Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-12T21:17:08Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "feat(media): add durable tenant-owned lifecycle",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/127"
+    },
+    {
+      "baseRefName": "sprint-25/ten-s25-001",
+      "headRefName": "sprint-25/ten-s25-010-asset-tenant",
+      "headRefOid": "0b2408d210a13c2c04a1e8487136dead01a15dab",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "MERGEABLE",
+      "mergedAt": null,
+      "number": 131,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-15T23:39:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43773722229/job/132995118494",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-15T23:14:30Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-15T23:15:45Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/FY2MipoHtbdNrHQ3CwK5x9vUnE5t"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-15T23:15:45Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-15T23:15:45Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "feat(assets): enforce immutable tenant ownership",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/131"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/export-s25-001",
+      "headRefOid": "64770c46245837244ae0f432bca08e29a3017a2f",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "MERGEABLE",
+      "mergedAt": null,
+      "number": 133,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-15T01:15:34Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43662184196/job/132653790318",
+          "name": "Repository verification",
+          "startedAt": "2026-11-15T01:15:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-15T01:26:50Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43662184151/job/132653708522",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-15T01:15:04Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-15T01:31:59Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43662184196/job/132653790137",
+          "name": "Backend checks",
+          "startedAt": "2026-11-15T01:15:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-15T01:16:35Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43662184196/job/132653790380",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-15T01:15:23Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-15T01:28:05Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43662184196/job/132653790344",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-15T01:15:22Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-15T01:31:59Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/43662184196/job/132657826796",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-15T01:32:00Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-15T01:16:09Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/6T4TWkKXovwygmSaYuXx4U8rqGYt"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-15T01:16:10Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-15T01:16:10Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(reports): enforce safe export contracts",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/133"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/ten-s25-016-holiday-contract-sync",
+      "headRefOid": "26a6d400d12b4e01a9780be65851ed0fd27dac32",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "26a6d400d12b4e01a9780be65851ed0fd27dac32"
+      },
+      "mergeable": "UNKNOWN",
+      "mergedAt": "2026-12-04T09:14:58Z",
+      "number": 134,
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T08:51:01Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/46845061475/job/143335262567",
+          "name": "Repository verification",
+          "startedAt": "2026-12-02T08:50:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T09:12:37Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/46845061635/job/143335117793",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-12-02T08:50:31Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T09:09:44Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/46845061475/job/143335262815",
+          "name": "Backend checks",
+          "startedAt": "2026-12-02T08:50:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T08:52:02Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/46845061475/job/143335262678",
+          "name": "Frontend checks",
+          "startedAt": "2026-12-02T08:50:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T09:09:03Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/46845061475/job/143335262220",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-12-02T08:50:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T09:09:44Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/46845061475/job/143345809752",
+          "name": "Deploy backend",
+          "startedAt": "2026-12-02T09:09:44Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-12-02T08:51:48Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/EFxxcGXht9CyGUV4sNhCrxzP3HGL"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-02T08:51:49Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-12-02T08:51:49Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(holidays): prepare tenant-safe QA increment",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/134"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/ten-s25-005-admin-ui",
+      "headRefOid": "63958e82c6b3487e00a4e20054f93c97c1fe3d2d",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "1e7ba00927383f1cf471a47be1ab07c2027f77af"
+      },
+      "mergeable": "UNKNOWN",
+      "mergedAt": "2026-11-17T21:31:29Z",
+      "number": 135,
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T19:12:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44155953115/job/134296611133",
+          "name": "Repository verification",
+          "startedAt": "2026-11-17T19:11:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T19:31:39Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44155953079/job/134296609237",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-17T19:11:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T19:26:17Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44155953115/job/134296610806",
+          "name": "Backend checks",
+          "startedAt": "2026-11-17T19:11:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T19:13:00Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44155953115/job/134296610699",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-17T19:11:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T19:33:20Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44155953115/job/134296610446",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-17T19:11:50Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T19:33:21Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44155953115/job/134310314328",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-17T19:33:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-17T19:12:41Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/CdVsvbbMX68mP7BPffXFBspVwajG"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T19:12:42Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-17T19:12:42Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "feat(admin): complete tenant-safe hierarchy settings",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/135"
+    },
+    {
+      "baseRefName": "qa",
+      "headRefName": "sprint-25/qa-promotion-s25-005",
+      "headRefOid": "bd7ceea43e0fc5aab412cf9e5eeee219aa2114fe",
+      "isDraft": false,
+      "mergeCommit": null,
+      "mergeable": "MERGEABLE",
+      "mergedAt": null,
+      "number": 136,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T00:06:22Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44203112075/job/134462021851",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-17T23:52:30Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:52:41Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44203112037/job/134462021930",
+          "name": "Repository verification",
+          "startedAt": "2026-11-17T23:52:30Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T00:05:55Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44203112037/job/134462022281",
+          "name": "Backend checks",
+          "startedAt": "2026-11-17T23:52:30Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:53:49Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44203112037/job/134462022413",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-17T23:52:30Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T00:09:37Z",
+          "conclusion": "FAILURE",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44203112037/job/134462022357",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-17T23:52:30Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T00:09:38Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44203112037/job/134470249349",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-18T00:09:38Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-17T23:53:40Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/HsFckFxv8AA8AiFAvpNK8fcVp2zc"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:53:40Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-17T23:53:40Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "chore(qa): promote verified release-01 through Admin hierarchy",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/136"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/qa-s25-003-promotion",
+      "headRefOid": "4ae09835ed6d69a51bf91ce5ffc80be55bdd6d20",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "843154fb966f03a8e32235ff2bb73b6bd6c1cc9c"
+      },
+      "mergeable": "UNKNOWN",
+      "mergedAt": "2026-11-17T23:50:29Z",
+      "number": 137,
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:22:46Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44198805036/job/134447204686",
+          "name": "Repository verification",
+          "startedAt": "2026-11-17T23:22:31Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:36:09Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44198805071/job/134447204177",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-17T23:22:33Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:41:02Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44198805036/job/134447204343",
+          "name": "Backend checks",
+          "startedAt": "2026-11-17T23:22:31Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:23:42Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44198805036/job/134447204666",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-17T23:22:32Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:43:53Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44198805036/job/134447204928",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-17T23:22:31Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:43:54Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44198805036/job/134457881364",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-17T23:43:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-17T23:23:35Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/6b2D3FFqv7TerKiXZi7bn3YgUjf2"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-17T23:23:36Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-17T23:23:36Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(qa): validate identical-tree promotion coverage",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/137"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/qa-s25-003-cumulative-promotion",
+      "headRefOid": "846c22b88f34a8a5d93e8788cbbfd6d249341a08",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "2e88a9c7aefc777e1419186fef83e4489659cc87"
+      },
+      "mergeable": "UNKNOWN",
+      "mergedAt": "2026-11-18T13:21:37Z",
+      "number": 138,
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T08:11:05Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44264768248/job/134666431726",
+          "name": "Repository verification",
+          "startedAt": "2026-11-18T08:10:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T08:25:33Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44264768252/job/134666430733",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-18T08:10:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T08:32:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44264768248/job/134666431753",
+          "name": "Backend checks",
+          "startedAt": "2026-11-18T08:10:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T08:12:08Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44264768248/job/134666431371",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-18T08:10:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T08:30:32Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44264768248/job/134666431702",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-18T08:10:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T08:32:26Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44264768248/job/134676780441",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-18T08:32:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-18T08:11:44Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/BktfzfRx8dtBQ3TYiBEeJFsEu8ES"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T08:11:45Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-18T08:11:45Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "test(qa): bind removal evidence to passed suites",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/138"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/qa-s25-003-migration-atomicity",
+      "headRefOid": "66eefe5837b287ecf711cdd13783d6be708e9aed",
+      "isDraft": false,
+      "mergeCommit": {
+        "oid": "2ecb366d16844ce9b9a240e63723804b5112166f"
+      },
+      "mergeable": "UNKNOWN",
+      "mergedAt": "2026-11-18T13:23:37Z",
+      "number": 139,
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T12:52:25Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44308028843/job/134814573861",
+          "name": "Repository verification",
+          "startedAt": "2026-11-18T12:52:10Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T13:06:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44308028716/job/134814572570",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-18T12:52:11Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T13:13:53Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44308028843/job/134814574474",
+          "name": "Backend checks",
+          "startedAt": "2026-11-18T12:52:10Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T12:53:35Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44308028843/job/134814574466",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-18T12:52:11Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T13:08:29Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44308028843/job/134814574292",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-18T12:52:11Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T13:13:53Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44308028843/job/134826864895",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-18T13:13:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-18T12:53:12Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/CYK7iQUpYT2W6mBAX5z6SR6yHmPB"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T12:53:14Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-18T12:53:14Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "fix(db): make migration ledger execution atomic",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/139"
+    },
+    {
+      "baseRefName": "release-01",
+      "headRefName": "sprint-25/ten-s25-001-reconcile",
+      "headRefOid": "31618275531a0c022274b9d8fa497d76d6a2800a",
+      "isDraft": true,
+      "mergeCommit": null,
+      "mergeable": "CONFLICTING",
+      "mergedAt": null,
+      "number": 140,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T15:08:02Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44331989753/job/134898552550",
+          "name": "Repository verification",
+          "startedAt": "2026-11-18T15:07:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T15:30:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44331989908/job/134898552161",
+          "name": "Trusted changed executable coverage",
+          "startedAt": "2026-11-18T15:07:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Trusted changed executable coverage"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T15:31:38Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44331989753/job/134898553656",
+          "name": "Backend checks",
+          "startedAt": "2026-11-18T15:07:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T15:09:03Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44331989753/job/134898553260",
+          "name": "Frontend checks",
+          "startedAt": "2026-11-18T15:07:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T15:22:54Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44331989753/job/134898553463",
+          "name": "Changed executable coverage",
+          "startedAt": "2026-11-18T15:07:44Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T15:31:39Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/anuragkmr45/HRMS/actions/runs/44331989753/job/134915072272",
+          "name": "Deploy backend",
+          "startedAt": "2026-11-18T15:31:39Z",
+          "status": "COMPLETED",
+          "workflowName": "Branch CI/CD"
+        },
+        {
+          "__typename": "StatusContext",
+          "context": "Vercel",
+          "startedAt": "2026-11-18T15:08:51Z",
+          "state": "SUCCESS",
+          "targetUrl": "https://vercel.com/anuragkmr45s-projects/hawkaii-hrms/67i9zdoNqE1b1gmjPmnMuHfxAPDv"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-11-18T15:08:51Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://vercel.com/github",
+          "name": "Vercel Preview Comments",
+          "startedAt": "2026-11-18T15:08:51Z",
+          "status": "COMPLETED",
+          "workflowName": ""
+        }
+      ],
+      "title": "Reconcile asset transactions with release-01",
+      "url": "https://github.com/anuragkmr45/HRMS/pull/140"
+    }
+  ]
+}
