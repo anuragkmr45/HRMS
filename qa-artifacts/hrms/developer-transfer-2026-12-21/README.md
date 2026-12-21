@@ -9,6 +9,9 @@ not certify new product implementation or a passing Asset correction.
 - `sprint-25-task-snapshot-before.csv`: all 140 original task/parent rows, with
   exact native sheet row numbers and all 16 original fields. Historical statuses
   and evidence remain distinguishable from the new dated transfer annotations.
+  Dates in this raw value snapshot retain the workbook's numeric date serials;
+  use the native sheet for formatted date display. CSV record line endings were
+  normalized to LF; all 140 parsed records were compared to the original export.
 - `tracker-updates.json`: the 12 prepared M/N ranges, their original text and
   exact new text. Saved values were compared against this record.
 - `tracker-verification.json`: Passed, 24 expected/actual changed cells, no

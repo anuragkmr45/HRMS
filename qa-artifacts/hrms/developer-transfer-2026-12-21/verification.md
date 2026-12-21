@@ -14,6 +14,7 @@ Date: 2026-12-21. Owner: Anurag Kumar. Integration base:
 | `./scripts/agent/verify-change.sh --plan --base origin/release-01` | Passed | Selected repository/documentation checks; no runtime paths changed |
 | `./scripts/agent/verify-change.sh --base origin/release-01` | Passed | Sensitive-file guard, committed/unstaged/staged patch integrity and agent reference/setup validation |
 | Native tracker readback | Passed | 24 intended cells across 12 rows; no mismatched targets or unexpected value/formula changes across any tab |
+| CSV record fidelity after normalization | Passed | All 140 parsed records match the original workbook values; LF record endings avoid CRLF patch warnings |
 | Independent working-tree handoff review | Passed with evidence follow-up addressed | `/root/handoff_repo_audit`; verified counts, published refs, merged work, dependency order, authority and unfinished gates; required snapshot/readback links added |
 
 The historical primary preservation branch uses an older version of the guard;
