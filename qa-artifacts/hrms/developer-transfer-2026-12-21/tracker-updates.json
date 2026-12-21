@@ -1,0 +1,198 @@
+{
+  "as_of": "2026-12-21",
+  "status": "Saved and verified; see tracker-verification.json for exact readback",
+  "updates": [
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M9:N9",
+      "values": [
+        [
+          "TRANSFER CHECKPOINT 2026-12-21: Remaining Sprint 25 work passes to a new developer (name pending). Historical owner, points, dates and task statuses are preserved. Release-01 44bd1d31 includes merged Holiday #134 and Admin UI. QA remains 2f5651f3; promotion #136 fails both coverage gates. Unfinished Asset correction72ec8d3f is pushed on codex/preserve-asset-2026-12-04 and is NOT a passed fix. Read the dated developer handoff for all pending tasks, decisions, PR bases, migration collisions and verification gaps. Parent has no additive SP; count children once. Earlier November implementation-not-started text is superseded for the slices documented here.",
+          "https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "Parent only; no additive SP. Allocation is not a capacity or delivery guarantee. Implementation not started. Original TEN child roll-up as of 2026-11-10: 270 SP. Informational only; child points counted once. Covers original 35 TEN findings; BIZ tasks are separate.",
+          "SAAS-TEN-EPIC-001; docs/discovery/sprint-25-saas-remediation.md; 324eefdc (planning definition only; implementation pending)"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M20:N20",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: In Progress/HOLD. PR #140 at31618275 is now conflicting with release; old green CI does not cover the reproduced actor/assignee full-flush deadlock. Unfinished company-lock correction, tests, plan and failing-before evidence are pushed at72ec8d3f on codex/preserve-asset-2026-12-04. No preserved passing-after report or final approval. New developer: reconcile latest release, run real PG full/core/auth/bootstrap and timeout/same-key retry, rollback, authority/replay, coverage and independent review. #140 includes #118 ancestry; do not merge both. Tenant-complete QA additionally needs #131. Prior merge-safe note is superseded.",
+          "PR #140 https://github.com/anuragkmr45/HRMS/pull/140 ; head31618275531a0c022274b9d8fa497d76d6a2800a ; recovery72ec8d3f3e9bf692f6b21547b8ca7237801aeb17 ; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "Ready for release-01 integration as the TEN-S25-001 transaction prerequisite only. Do not promote PR #140 alone to QA: permanent asset/company ownership remains in dependent PR #131. Apply migrations 0068 then 0069.",
+          "PR #140 https://github.com/anuragkmr45/HRMS/pull/140 \u00b7 exact head 31618275531a0c022274b9d8fa497d76d6a2800a \u00b7 final evidence https://github.com/anuragkmr45/HRMS/pull/140#issuecomment-6983235675"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M24:N24",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: Admin hierarchy UI is already merged through #135 and subsequent reviewed integration; branch63958e82 is an ancestor of release44bd1d31. The old backend-only/missing-frontend note is historical. Broader company-specific settings/defaults/security floor/RBAC scope remains incomplete: keep In Progress. QA promotion #136 still fails both cumulative coverage checks. Next developer must reconcile promotion, test resulting UI/API/tenant tree and preserve actual migration ledgers. No hosted deployment or human UAT claimed.",
+          "Merged #135/#137/#138/#139; release44bd1d31d3cecd0f058d2aee4bb39d5ed5338efb; promotion #136 https://github.com/anuragkmr45/HRMS/pull/136 ; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "Broader TEN-S25-005 settings/defaults/RBAC persistence remains incomplete, so status stays In Progress. PR #132 merged into release-01 at b37dfc08f41e9a5bb8d85652ab70e898497405c2 on 2026-11-17; it has not been promoted to qa or deployed. Migrations 0066 then 0067; no new env/secret. Hosted QA must still validate migration/rollback, sequence privileges/Hyperdrive, browser/UAT, penetration and load/soak. PR #132 changed backend/database and verification files only; no hrms-client production file changed.",
+          "PR #132 merged \u00b7 release-01 b37dfc08 \u00b7 feature head c53ce1c8 \u00b7 1009 backend + 15 frontend regression tests \u00b7 1180/1180 lines \u00b7 231/231 branches"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M26:N26",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: Draft #123 at8fdaa182 remains HOLD, conflicting with release and failing ordinary changed coverage. Reconcile its overlap with #124 into one historical-expense slice; do not replay inherited old migrations. Receipt private access depends on storage/media. Preserve current employee self-history, original-company Finance settlement, Admin/Auditor detail and restricted receipt decisions. Final real DB/browser/recovery coverage and independent review remain; do not interpret draft code as Completed.",
+          "Draft #123 https://github.com/anuragkmr45/HRMS/pull/123 @8fdaa182c167e6d03d5f9be89d976701b3b3ecfe; overlapping #124; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "HOLD \u2014 Draft PR #123 must not be merged. Mandatory cumulative changed coverage still fails and is not waived. PostgreSQL GET /documents and SQL receipt upload/bytes remain deliberately fail-closed pending tenant-scoped listing and private transaction-owned storage. Browser role journeys, hosted Render/Neon/Upstash/Cloudflare integration, human UAT, penetration/soak, historical owner reconciliation, export authorization and DEC-024 remain outstanding.",
+          "sprint-25/ten-s25-007-expense-auth @ 8fdaa182c167e6d03d5f9be89d976701b3b3ecfe; Draft PR #123 https://github.com/Hexmon/HRMS/pull/123; implementation c44a01bb; integration correction 380f0708; production-flow E2E correction 8fdaa182; evidence qa-artifacts/hrms/expense-original-company-intake-2026-11-11/verification.md"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M27:N27",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: Draft tenant-report implementation exists in #121 at77ce2618, but conflicts and both changed-coverage gates fail. Planned status is retained for the full task; this is not an acceptance claim. Reconcile actual head, original-company report ownership, expense/private receipt dependencies and all CSV producers. Separate safe serializer/type work is #133. Preserve 10000-row/12-month rejection and no silent truncation. Actual API/browser/export and independent-review gates remain.",
+          "Draft #121 https://github.com/anuragkmr45/HRMS/pull/121 @77ce26184af4d3cff8568fe153825ea70cc71e1f; export #133; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "Planned; 8 SP provisional. Use tenant-scoped SQL aggregates. Queue large exports and stream bounded chunks to private storage with cancellation, retry and CSV formula safety. QA: A/B totals match SQL and a large export keeps API memory bounded. 2026-11-10 R2 review: apply the common private document lifecycle to generated exports. Core/attendance/leave flushes omit generated document metadata; reports have a full-flush fallback. Commit result metadata/job state with owned writes, cap synchronous size and stream larger queued exports; coordinate TEN-S25-021/029. Approach and tests: docs/discovery/r2-document-storage-remediation-2026-11-10.md. Planning only; runtime fixes/QA pending. Attached audit refinement 2026-11-11 (items 26): TEN-S25-008 retains report/company authorization and CSV neutralization. EXPORT-S25-001 separately owns strict report-type rejection and invalid XML controls; shared rendering must serve all export producers. See docs/discovery/audit-findings-sprint-25-reconciliation-2026-11-11.md. Source-only; fix and runtime QA pending.",
+          "TEN-S25-008; docs/discovery/sprint-25-saas-remediation.md; 324eefdc (planning definition only; implementation pending)"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M29:N29",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: In Progress/HOLD. Ownership #131 at0b2408d2 currently targets sprint-25/ten-s25-001, not release. It depends on reconciled #140, whose unfinished lock fix72ec8d3f is separately preserved. #131 has old0066/0067 prerequisites and0068-0073 ownership migrations; #140 uses0068/0069. Inspect applied ledgers/checksums and operator ownership mapping before integrating. Limited green rollup is not complete QA. Require Company A/B inventory/assign/own acknowledgement/return/recovery journeys, privilege checks and restore/retry evidence. BIZ-S25-017 fulfillment remains separate.",
+          "Draft #131 https://github.com/anuragkmr45/HRMS/pull/131 @0b2408d210a13c2c04a1e8487136dead01a15dab; prerequisite #140; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "In Progress / HOLD for QA. Reconcile PR #131 after PR #140 merges, then verify durable asset and outbox company ownership, BOLA denial, public QR behavior, worker effects and browser journeys at the exact candidate SHA.",
+          "PR #140 https://github.com/anuragkmr45/HRMS/pull/140 \u00b7 prerequisite head 31618275531a0c022274b9d8fa497d76d6a2800a \u00b7 dependent tenant-ownership PR #131"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M35:N35",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: Holiday PR #134 is MERGED (2026-12-04) at26a6d400d12b4e01a9780be65851ed0fd27dac32 and is included in release44bd1d31. Historical exact-candidate evidence: standard/trusted301/301 changed lines,67/67 branches,2/2 real API Chromium journeys and independent source/QA review. Seed fix is committed. Old uncommitted/HOLD note and f474193d reference are superseded. Broader resource authorization task stays In Progress. QA promotion #136 is still red; hosted QA/manual UAT remain. Older overlapping #122 must not be merged blindly.",
+          "Merged #134 https://github.com/anuragkmr45/HRMS/pull/134 @26a6d400d12b4e01a9780be65851ed0fd27dac32; qa-artifacts/hrms/consolidation-2026-12-04/holiday-26a6d400-2026-12-02.md; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "In Progress / HOLD. Browser journeys exposed missing active builtin roles and deterministic company preferences in clean QA seed data. The local fix passed 41/41 seed unit tests, 14/14 real PostgreSQL integration tests, typecheck and lint, and then both Holiday browser journeys passed. Commit, rerun exact-head coverage/CI and obtain independent review before release integration.",
+          "PR #134 https://github.com/anuragkmr45/HRMS/pull/134 \u00b7 current remote head f474193dfc50fe8c03c51187c58ff9ef824e67d1 \u00b7 local QA seed fix not yet committed"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M37:N37",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: In Progress/HOLD. Previous Asset-merge-safe wording is superseded by the reproduced full-flush/assignment deadlock. #118 is the older foundation already in #140 ancestry; recovery72ec8d3f contains unverified-after correction/tests. Reconcile #140 with release, prove rollback/retry/no ghost state and obtain exact-SHA review. Other-domain transaction cutovers remain outside this slice; do not mark TEN-S25-018 Completed.",
+          "#118 superseded foundation https://github.com/anuragkmr45/HRMS/pull/118 ; reconciliation #140; recovery72ec8d3f; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "The Asset slice is merge-safe, but TEN-S25-018 remains In Progress/HOLD because auth and other domain transaction cutovers are outside PR #118. Hosted rollback/recovery behavior, browser recovery paths, and human UAT remain open.",
+          "PR #118 https://github.com/Hexmon/HRMS/pull/118; b4a23514838ddd222ae3b2578b49bc91ba7a4d58; Branch CI https://github.com/Hexmon/HRMS/actions/runs/43636560191; trusted coverage https://github.com/Hexmon/HRMS/actions/runs/43636560226"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M40:N40",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: Draft media #127 at2e52410f targets sprint-25/r2-s25-001. Trusted coverage currently fails; no checks are running. Reconcile private storage #125 first, then media without losing lifecycle transactions, proof/logo/profile authorization, object verification, retry/duplicate/concurrency/reconciliation and audit/outbox. Prior exact-head evidence remains historical. Final provider/worker/browser and independent gates remain; no deployment or Completed claim.",
+          "Draft #127 https://github.com/anuragkmr45/HRMS/pull/127 @2e52410f1a60b866df356ddcc7e5f7ebae997ffd; base sprint-25/r2-s25-001; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "HOLD \u2014 Draft PR #127 must not be merged. Trusted changed-coverage gate correctly fails closed at evidence head 4e749720: 1476/1954 changed executable lines, 222/330 changed branches, 12 unmeasured deletion/config paths. Remaining release gates: hosted R2/Queue/Cron verification, browser/network E2E, human role UAT, penetration/soak testing, and confirmation that hosted MEDIA_ALLOWED_MIME_TYPES removes stale Office types. Production dependency audit remains baseline red (34 vulnerabilities; none introduced by pdf-lib/sharp, and cfb was removed).",
+          "sprint-25/ten-s25-021-media-lifecycle @ 2e52410f1a60b866df356ddcc7e5f7ebae997ffd; exact reviewed code 8fc513bb6f8ee22a57b903876591f420f039284f; coverage evidence 4e749720d7d5f25c9ab95c4165c39a054f0fe5f0; Draft PR #127 https://github.com/Hexmon/HRMS/pull/127; stacked base PR #125 @ 4e2bf2cf2bd58f10c16aec98befbfbbdba922b85; plan docs/plans/2026-11-12-ten-s25-021-media-lifecycle.md."
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M57:N57",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: Coverage tooling #117 and subsequent repairs are already merged. Preserve the trusted validator/security requirements. Cumulative QA promotion #136 still fails ordinary+trusted coverage; individual feature PR failures are not waived by tooling implementation. New developer should reconcile exact release/qa combined tree and existing remediation work, not repeatedly rerun unchanged red candidates. Keep broad gate task In Progress until its defined completion evidence is satisfied.",
+          "Merged #117; pending promotion #136 https://github.com/anuragkmr45/HRMS/pull/136 @bd7ceea43e0fc5aab412cf9e5eeee219aa2114fe; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "Implementation is merged. This is QA infrastructure, not a deployable product feature. Administrator required-workflow pin governance and hosted QA adoption remain operational gates.",
+          "PR #138 https://github.com/anuragkmr45/HRMS/pull/138 \u00b7 merge 2e88a9c7aefc777e1419186fef83e4489659cc87; PR #139 https://github.com/anuragkmr45/HRMS/pull/139 \u00b7 merge 2ecb366d16844ce9b9a240e63723804b5112166f"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M79:N79",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: Private storage #125 at4e2bf2cf is Draft/HOLD, conflicts with release and fails both coverage checks; no checks are running. It is prerequisite for dependent #127 media and private expense receipts. Reconcile source/migrations, meaningful authorization/transaction/retry coverage, provider/private-object integration, browser outcomes and final independent review. Hosted credential/account/config readiness is unverified. Preserve existing estimates; no production or hosted mutation authorized by this note.",
+          "Draft #125 https://github.com/anuragkmr45/HRMS/pull/125 @4e2bf2cf2bd58f10c16aec98befbfbbdba922b85; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "HOLD. Both hosted coverage jobs fail against the cumulative stacked release-01 diff (3160/9074 executable lines, 694/1582 branches, 86 unmeasured paths), not the task-local correction. Prerequisite branches including PR #117 must merge, then this branch must reconcile and rerun. TEN-S25-021/022 lifecycle/race, hosted R2, browser QA and human-role QA also remain unresolved.",
+          "PR #125 https://github.com/Hexmon/HRMS/pull/125; remote exact head 4e2bf2cf2bd58f10c16aec98befbfbbdba922b85"
+        ]
+      ]
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "range": "M138:N138",
+      "values": [
+        [
+          "TRANSFER 2026-12-21: #133 at64770c46 remains Draft/HOLD. Current repository/backend/frontend and ordinary/trusted coverage checks pass; historical trusted result82/82 lines,8/8 branches,0 unmeasured. No new migration/config dependency recorded. This is a small independent next candidate, but still requires exact-head senior/security/database/QA review and actual Microsoft Excel+Google Sheets CSV/XLSX opening/formula-safety evidence plus affected UI/API cases. Green CI alone is not acceptance.",
+          "Draft #133 https://github.com/anuragkmr45/HRMS/pull/133 @64770c46245837244ae0f432bca08e29a3017a2f; https://github.com/anuragkmr45/HRMS/blob/codex/sprint-25-developer-handoff-2026-12-21/docs/handoffs/2026-12-21-sprint-25-developer-handoff.md"
+        ]
+      ],
+      "original_values": [
+        [
+          "Initial exact-head coverage found 79/79 lines but 6/7 decision branches plus one deletion-only dispatch change. Commit a8a5b642 added a fail-closed default regression but still covered only one switch outcome. Final commit 64770c46 preserves the original default position with an explicit expense allow-list and verifies every supported alias dispatch. Trusted result: 82/82 changed executable lines, 8/8 changed decision branches, 0 unmeasured paths/deletions/modes. PR #133 remains Draft/HOLD only for independent senior/security/database/QA review and real Microsoft Excel/Google Sheets workbook-open QA.",
+          "PR #133 \u00b7 head 64770c46245837244ae0f432bca08e29a3017a2f \u00b7 commits 76d65508 + 0b7faf69 + a8a5b642 + 64770c46"
+        ]
+      ]
+    }
+  ]
+}

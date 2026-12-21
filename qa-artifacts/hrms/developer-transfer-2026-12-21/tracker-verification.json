@@ -1,0 +1,112 @@
+{
+  "as_of": "2026-12-21 Asia/Kolkata",
+  "workbook_id": "1dr5qLKxq5IGIZAyIAdMlcDYDfld-LYxfvSHkKw1jBnA",
+  "task_tab": "Sprint 25 Nov07-Nov13",
+  "status": "Passed",
+  "expected_changed_cells": 24,
+  "actual_changed_cells": 24,
+  "changed_cells": [
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M35"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M29"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M20"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M57"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N37"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M138"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M27"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N27"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N57"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N26"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N9"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N79"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N35"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M26"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M37"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M9"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M24"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N24"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N29"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N138"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N20"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M40"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "M79"
+    },
+    {
+      "sheet": "Sprint 25 Nov07-Nov13",
+      "cell": "N40"
+    }
+  ],
+  "unexpected_changes": [],
+  "mismatched_target_values": [],
+  "formulas_and_unrelated_values": "Unchanged",
+  "status_points_owner_dates": "Unchanged",
+  "saved_native_export_sha256": "2e367e7260e632b3cf1a4e5fd5fc853d31fcd9e3baa36fd0823f8b8d88deddff",
+  "method": "Native browser cell paste, then fresh native workbook export; full value/formula comparison across every tab against pre-edit export. No tracker completion status changed."
+}

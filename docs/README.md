@@ -6,6 +6,7 @@ This directory is the main documentation entry point for the Hawkaii HRMS monore
 
 ## Start Here
 
+- [Sprint 25 developer transfer](handoffs/2026-12-21-sprint-25-developer-handoff.md) records the verified remote checkpoint, published unfinished work, tracker reconciliation and remaining delivery order; its [continuation prompt](handoffs/2026-12-21-new-developer-prompt.md) can be shared with the incoming developer.
 - [Repository consolidation and recovery](plans/2026-12-04-repository-consolidation.md) records the 2026-12-04 checkout cleanup, preserved branches and verification limits.
 - [Sprint 25 QA integration assessment](qa/sprint-25-qa-integration-2026-11-17.md) records the original phase order; reverify its dated source and CI claims before acting.
 - [Consolidated evidence index](../qa-artifacts/hrms/consolidation-2026-12-04/README.md) distinguishes current reviewed runtime from preserved historical work.
